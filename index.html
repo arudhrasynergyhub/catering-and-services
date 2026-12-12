@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARUDHRA SYNERGY HUB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --bg-color: #fde0a8;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .ad-ticker {
+      background: linear-gradient(90deg, #b91c1c, #d97706, #b91c1c);
+      color: #fff;
+      padding: 10px 0;
+      overflow: hidden;
+      cursor: pointer;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .ad-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: scrollText 20s linear infinite;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #fff;
+      padding: 22px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .header-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 80px;
+    }
+
+    .section-banner {
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    .section-banner h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Admin Box */
+    .admin-panel {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .admin-panel h3 {
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .admin-form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-bar input, .filter-bar select {
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .filter-bar input { flex: 1; min-width: 220px; }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      background: #f3f4f6;
+    }
+
+    .card-body {
+      padding: 13px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      background: #fff;
+      padding: 22px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .float-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ad-ticker" onclick="orderWhatsApp('వ్యాపార ప్రకటనల కోసం వివరాలు కావాలి')">
+    <div class="ad-track">📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి</div>
+  </div>
+
+  <header>
+    <h1>ARUDHRA SYNERGY HUB</h1>
+    <div class="header-actions">
+      <button class="btn btn-dark" id="adminLoginBtn" onclick="openLoginModal()">🔐 Admin Login</button>
+      <button class="btn btn-danger" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">🚪 Logout Admin</button>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('catering', this)">🍛 Catering Menu (Items)</button>
+    <button class="tab-btn" onclick="switchTab('loans', this)">💰 Loan Services</button>
+    <button class="tab-btn" onclick="switchTab('online', this)">💻 Online Services</button>
+  </div>
+
+  <div class="container">
+    <div class="section-banner">
+      <h2 id="sectionHeadingText">Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)</h2>
+    </div>
+
+    <!-- Simple Admin Add/Edit Box -->
+    <div class="admin-panel" id="adminPanel" style="display:none;">
+      <h3 id="formTitle">➕ Add / Edit Item</h3>
+      <input type="hidden" id="editItemId">
+      <div class="admin-form-row">
+        <div class="form-group">
+          <label>విభాగం (Section)</label>
+          <select id="itemSection">
+            <option value="catering">Catering Menu</option>
+            <option value="loans">Loan Services</option>
+            <option value="online">Online Services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>కేటగిరీ (Category)</label>
+          <select id="itemCategory">
+            <option value="Curries (కూరలు)">Curries (కూరలు)</option>
+            <option value="Fries (వేపుళ్లు)">Fries (వేపుళ్లు)</option>
+            <option value="Rice & Biryani (రైస్ & బిర్యానీ)">Rice & Biryani (రైస్ & బిర్యానీ)</option>
+            <option value="Dal & Sambar (పప్పు & సాంబార్)">Dal & Sambar (పప్పు & సాంబార్)</option>
+            <option value="Sweets & Hot (స్వీట్స్ & హాట్)">Sweets & Hot (స్వీట్స్ & హాట్)</option>
+            <option value="Tiffins & Snacks (టిఫిన్స్)">Tiffins & Snacks (టిఫిన్స్)</option>
+            <option value="Chutneys & Pickles (పచ్చళ్లు)">Chutneys & Pickles (పచ్చళ్లు)</option>
+            <option value="Service">Service</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>పేరు (Item / Service Name)</label>
+          <input type="text" id="itemName" placeholder="పేరు రాయండి">
+        </div>
+        <div class="form-group">
+          <label>ఫోటో లింక్ (Image URL)</label>
+          <input type="text" id="itemImg" placeholder="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="saveItemToFirebase()">💾 Save</button>
+        <button class="btn btn-dark" onclick="clearAdminForm()">Clear</button>
+      </div>
+    </div>
+
+    <!-- CATERING SECTION -->
+    <div id="catering" class="section active">
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="🔍 ఐటమ్ వెతకండి..." onkeyup="renderAll()">
+        <select id="categoryFilter" onchange="renderAll()">
+          <option value="ALL">అన్ని కేటగిరీలు (All Categories)</option>
+          <option value="Curries (కూరలు)">Curries (కూరలు)</option>
+          <option value="Fries (వేపుళ్లు)">Fries (వేపుళ్లు)</option>
+          <option value="Rice & Biryani (రైస్ & బిర్యానీ)">Rice & Biryani (రైస్ & బిర్యానీ)</option>
+          <option value="Dal & Sambar (పప్పు & సాంబార్)">Dal & Sambar (పప్పు & సాంబార్)</option>
+          <option value="Sweets & Hot (స్వీట్స్ & హాట్)">Sweets & Hot (స్వీట్స్ & హాట్)</option>
+          <option value="Tiffins & Snacks (టిఫిన్స్)">Tiffins & Snacks (టిఫిన్స్)</option>
+          <option value="Chutneys & Pickles (పచ్చళ్లు)">Chutneys & Pickles (పచ్చళ్లు)</option>
+        </select>
+        <button class="btn btn-primary" id="seedBtn" style="display:none;" onclick="loadDefaultToFirebase()">📥 Load Default Items to Firebase</button>
+      </div>
+      <div class="grid" id="cateringGrid"></div>
+    </div>
+
+    <!-- LOANS SECTION -->
+    <div id="loans" class="section">
+      <div class="grid" id="loansGrid"></div>
+    </div>
+
+    <!-- ONLINE SECTION -->
+    <div id="online" class="section">
+      <div class="grid" id="onlineGrid"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:12px;">🔐 Admin Login</h3>
+      <form onsubmit="event.preventDefault(); loginAdmin();" autocomplete="off">
+        <div class="form-group">
+          <label>User ID (Email)</label>
+          <input type="email" id="loginEmail" autocomplete="off" placeholder="మీ Email ID">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" autocomplete="new-password" placeholder="మీ Password">
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-dark" onclick="closeLoginModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <a class="float-wa" href="https://wa.me/919493331677?text=నమస్కారం,%20వివరాలు%20కావాలి" target="_blank">💬 Enquiry / Details</a>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, push, update, remove, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBxeZMdxnKtHg7Cxd8p02SOaoe88VfOzuw",
+      authDomain: "arudhrasynergyhub-e2650.firebaseapp.com",
+      databaseURL: "https://arudhrasynergyhub-e2650-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "arudhrasynergyhub-e2650",
+      storageBucket: "arudhrasynergyhub-e2650.firebasestorage.app",
+      messagingSenderId: "675502971762",
+      appId: "1:675502971762:web:96cbed7260e8dc5f5b5beb",
+      measurementId: "G-N3DBPCCR4H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+    let isAdmin = false;
+    let dbCatering = {};
+    let dbServices = {};
+    let currentTab = 'catering';
+
+    const sectionTitles = {
+      catering: "Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)",
+      loans: "Loans & Services",
+      online: "Online Services"
+    };
+
+    const categoryImages = {
+      "Curries (కూరలు)": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80",
+      "Fries (వేపుళ్లు)": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",
+      "Rice & Biryani (రైస్ & బిర్యానీ)": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+      "Dal & Sambar (పప్పు & సాంబార్)": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+      "Sweets & Hot (స్వీట్స్ & హాట్)": "https://images.unsplash.com/photo-1605197161470-5d2a9af0ac7e?auto=format&fit=crop&w=600&q=80",
+      "Tiffins & Snacks (టిఫిన్స్)": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+      "Chutneys & Pickles (పచ్చళ్లు)": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80"
+    };
+
+    const defaultItems = [
+      { name: "పన్నీర్ బటర్ మసాలా (Paneer Butter Masala)", category: "Curries (కూరలు)" },
+      { name: "కాజు పన్నీర్ కర్రీ (Kaju Paneer Curry)", category: "Curries (కూరలు)" },
+      { name: "మిక్స్ వెజ్ కర్రీ (Mixed Veg Curry)", category: "Curries (కూరలు)" },
+      { name: "గుత్తి వంకాయ కూర (Gutti Vankaya Curry)", category: "Curries (కూరలు)" },
+      { name: "ఆలూ కుర్మా (Aloo Kurma)", category: "Curries (కూరలు)" },
+      { name: "క్యాప్సికమ్ మసాలా (Capsicum Masala)", category: "Curries (కూరలు)" },
+      { name: "చోళే మసాలా (Chole Masala)", category: "Curries (కూరలు)" },
+      { name: "బేబీ కార్న్ మసాలా (Baby Corn Masala)", category: "Curries (కూరలు)" },
+      { name: "మష్రూమ్ మసాలా (Mushroom Masala)", category: "Curries (కూరలు)" },
+      { name: "పాలక్ పన్నీర్ (Palak Paneer)", category: "Curries (కూరలు)" },
+      { name: "బెండకాయ కాజు ఫ్రై (Bhendi Kaju Fry)", category: "Fries (వేపుళ్లు)" },
+      { name: "దొండకాయ పల్లీ ఫ్రై (Dondakaya Peanut Fry)", category: "Fries (వేపుళ్లు)" },
+      { name: "ఆలూ ఫ్రై (Crispy Aloo Fry)", category: "Fries (వేపుళ్లు)" },
+      { name: "గోబీ 65 (Gobi 65)", category: "Fries (వేపుళ్లు)" },
+      { name: "వెజ్ దమ్ బిర్యానీ (Veg Dum Biryani)", category: "Rice & Biryani (రైస్ & బిర్యానీ)" },
+      { name: "పన్నీర్ బిర్యానీ (Paneer Biryani)", category: "Rice & Biryani (రైస్ & బిర్యానీ)" },
+      { name: "పులిహోర (Tamarind Pulihora)", category: "Rice & Biryani (రైస్ & బిర్యానీ)" },
+      { name: "దద్దోజనం (Curd Rice)", category: "Rice & Biryani (రైస్ & బిర్యానీ)" },
+      { name: "టమాటో పప్పు (Tomato Dal)", category: "Dal & Sambar (పప్పు & సాంబార్)" },
+      { name: "మద్రాస్ సాంబార్ (Traditional Sambar)", category: "Dal & Sambar (పప్పు & సాంబార్)" },
+      { name: "పూర్ణం బూరెలు (Poornam Boorelu)", category: "Sweets & Hot (స్వీట్స్ & హాట్)" },
+      { name: "గులాబ్ జామూన్ (Gulab Jamun)", category: "Sweets & Hot (స్వీట్స్ & హాట్)" },
+      { name: "ఇడ్లీ సాంబార్ (Idli Sambar)", category: "Tiffins & Snacks (టిఫిన్స్)" },
+      { name: "మసాలా దోస (Masala Dosa)", category: "Tiffins & Snacks (టిఫిన్స్)" },
+      { name: "గోంగూర పచ్చడి (Gongura Chutney)", category: "Chutneys & Pickles (పచ్చళ్లు)" },
+      { name: "ఆవకాయ పచ్చడి (Mango Avakaya)", category: "Chutneys & Pickles (పచ్చళ్లు)" }
+    ];
+
+    const defaultServices = [
+      { type: "loans", title: "Personal & Business Loans", desc: "పర్సనల్ మరియు బిజినెస్ లోన్ సదుపాయం.", img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" },
+      { type: "loans", title: "Vehicle Loans", desc: "వాహనాలపై సులభమైన లోన్ సౌకర్యం.", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" },
+      { type: "online", title: "PAN Card & Passport Services", desc: "పాన్ కార్డ్ మరియు పాస్‌పోర్ట్ సేవలు.", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" },
+      { type: "online", title: "Aadhaar & MeeSeva Services", desc: "ఆన్‌లైన్ ప్రభుత్వ సేవలు.", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    function updateAdminUI(loggedIn) {
+      isAdmin = loggedIn;
+      document.getElementById('adminPanel').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+      document.getElementById('adminLogoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('seedBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+      renderAll();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      updateAdminUI(!!user);
+    });
+
+    onValue(ref(db, 'catering'), (snap) => {
+      dbCatering = snap.val() || {};
+      renderAll();
+    }, (err) => {
+      console.error("Catering read error:", err);
+    });
+
+    onValue(ref(db, 'services'), (snap) => {
+      dbServices = snap.val() || {};
+      renderAll();
+    }, (err) => {
+      console.error("Services read error:", err);
+    });
+
+    window.renderAll = () => {
+      const catGrid = document.getElementById('cateringGrid');
+      const loansGrid = document.getElementById('loansGrid');
+      const onlineGrid = document.getElementById('onlineGrid');
+      catGrid.innerHTML = '';
+      loansGrid.innerHTML = '';
+      onlineGrid.innerHTML = '';
+
+      const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const catFilter = document.getElementById('categoryFilter')?.value || 'ALL';
+      const fallbackImg = categoryImages["Curries (కూరలు)"];
+
+      const catEntries = Object.entries(dbCatering);
+      const catItems = catEntries.length > 0
+        ? catEntries.map(([id, item]) => ({ id, ...item, inDb: true }))
+        : defaultItems.map((item, i) => ({ id: 'def_' + i, ...item, inDb: false }));
+
+      catItems.forEach(item => {
+        if (catFilter !== 'ALL' && item.category !== catFilter) return;
+        if (search && !item.name.toLowerCase().includes(search)) return;
+
+        const img = item.img || categoryImages[item.category] || fallbackImg;
+        const safeName = encodeURIComponent(item.name);
+        const safeCat = encodeURIComponent(item.category);
+        const safeImg = encodeURIComponent(img);
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${img}" alt="${item.name}" onerror="this.src='${fallbackImg}'">
+          <div class="card-body">
+            <div>
+              <span class="badge">${item.category}</span>
+              <h3>${item.name}</h3>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-whatsapp" onclick="orderWhatsApp('వివరాలు కావాలి: ${item.name}')">📲 Enquiry / Details</button>
+              ${isAdmin ? `
+                <button class="btn btn-dark" onclick="startEditCatering('${item.id}', '${safeName}', '${safeCat}', '${safeImg}', ${item.inDb})">✏️ Edit</button>
+                <button class="btn btn-danger" onclick="removeCatering('${item.id}', ${item.inDb})">🗑️ Delete</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        catGrid.appendChild(card);
+      });
+
+      const srvEntries = Object.entries(dbServices);
+      const srvItems = srvEntries.length > 0
+        ? srvEntries.map(([id, item]) => ({ id, ...item, inDb: true }))
+        : defaultServices.map((item, i) => ({ id: 'srv_' + i, ...item, inDb: false }));
+
+      srvItems.forEach(item => {
+        const imgUrl = item.img || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80';
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${imgUrl}" alt="${item.title}">
+          <div class="card-body">
+            <div>
+              <span class="badge">${item.type === 'loans' ? 'Loan Service' : 'Online Service'}</span>
+              <h3>${item.title}</h3>
+              <p>${item.desc || ''}</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-whatsapp" onclick="orderWhatsApp('వివరాలు కావాలి: ${item.title}')">📲 Enquiry / Details</button>
+              ${isAdmin ? `
+                <button class="btn btn-dark" onclick="startEditService('${item.id}', '${encodeURIComponent(item.title)}', '${item.type}', '${encodeURIComponent(imgUrl)}', ${item.inDb})">✏️ Edit</button>
+                <button class="btn btn-danger" onclick="removeService('${item.id}', ${item.inDb})">🗑️ Delete</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        if (item.type === 'loans') loansGrid.appendChild(card);
+        else onlineGrid.appendChild(card);
+      });
+    };
+
+    window.loadDefaultToFirebase = async () => {
+      if (!isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
+      try {
+        const catObj = {};
+        defaultItems.forEach((item, idx) => {
+          catObj['item_' + (idx + 1)] = {
+            name: item.name,
+            category: item.category,
+            img: categoryImages[item.category] || categoryImages["Curries (కూరలు)"]
+          };
+        });
+        await update(ref(db, 'catering'), catObj);
+
+        const srvObj = {};
+        defaultServices.forEach((srv, idx) => {
+          srvObj['srv_' + (idx + 1)] = srv;
+        });
+        await update(ref(db, 'services'), srvObj);
+
+        alert("ఐటమ్స్ Firebase లో సేవ్ అయ్యాయి! ఇక మీరు ప్రతి కార్డుపై Edit మరియు Delete చేయవచ్చు.");
+      } catch (err) {
+        alert("Firebase లో సేవ్ అవ్వలేదు! కారణం: " + err.message + "\n\nFirebase -> Realtime Database -> Rules లో .write: \"auth != null\" ఉందో లేదో చెక్ చేయండి.");
+      }
+    };
+
+    window.saveItemToFirebase = async () => {
+      if (!isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
+      const id = document.getElementById('editItemId').value;
+      const section = document.getElementById('itemSection').value;
+      const category = document.getElementById('itemCategory').value;
+      const name = document.getElementById('itemName').value.trim();
+      const img = document.getElementById('itemImg').value.trim();
+      if (!name) return alert("పేరు రాయండి.");
+
+      try {
+        if (section === 'catering') {
+          const payload = { name, category, img: img || categoryImages[category] || categoryImages["Curries (కూరలు)"] };
+          if (id) await set(ref(db, `catering/${id}`), payload);
+          else await push(ref(db, 'catering'), payload);
+        } else {
+          const payload = { type: section, title: name, desc: category, img: img || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80' };
+          if (id) await set(ref(db, `services/${id}`), payload);
+          else await push(ref(db, 'services'), payload);
+        }
+        clearAdminForm();
+        alert("సేవ్ అయింది!");
+      } catch (err) {
+        alert("సేవ్ కాలేదు: " + err.message);
+      }
+    };
+
+    window.startEditCatering = (id, encName, encCat, encImg, inDb) => {
+      const name = decodeURIComponent(encName);
+      const cat = decodeURIComponent(encCat);
+      const img = decodeURIComponent(encImg);
+      document.getElementById('editItemId').value = inDb ? id : '';
+      document.getElementById('itemSection').value = 'catering';
+      document.getElementById('itemCategory').value = cat;
+      document.getElementById('itemName').value = name;
+      document.getElementById('itemImg').value = img;
+      document.getElementById('formTitle').innerText = "✏️ Edit Catering Item";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.removeCatering = async (id, inDb) => {
+      if (!isAdmin) return;
+      if (!inDb) {
+        return alert("ఈ ఐటమ్ ఇంకా Firebase లో సేవ్ అవ్వలేదు. ముందుగా 'Load Default Items to Firebase' నొక్కండి లేదా Save ద్వారా కొత్త ఐటమ్ యాడ్ చేయండి.");
+      }
+      if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
+        try {
+          await remove(ref(db, `catering/${id}`));
+        } catch (err) {
+          alert("డిలీట్ కాలేదు: " + err.message);
+        }
+      }
+    };
+
+    window.startEditService = (id, encTitle, type, encImg, inDb) => {
+      document.getElementById('editItemId').value = inDb ? id : '';
+      document.getElementById('itemSection').value = type || 'loans';
+      document.getElementById('itemCategory').value = 'Service';
+      document.getElementById('itemName').value = decodeURIComponent(encTitle);
+      document.getElementById('itemImg').value = decodeURIComponent(encImg);
+      document.getElementById('formTitle').innerText = "✏️ Edit Service";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.removeService = async (id, inDb) => {
+      if (!isAdmin) return;
+      if (!inDb) return alert("ముందుగా 'Load Default Items to Firebase' నొక్కండి.");
+      if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
+        try {
+          await remove(ref(db, `services/${id}`));
+        } catch (err) {
+          alert("డిలీట్ కాలేదు: " + err.message);
+        }
+      }
+    };
+
+    window.clearAdminForm = () => {
+      document.getElementById('editItemId').value = '';
+      document.getElementById('itemName').value = '';
+      document.getElementById('itemImg').value = '';
+      document.getElementById('formTitle').innerText = "➕ Add / Edit Item";
+    };
+
+    window.openLoginModal = () => {
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginModal').classList.add('open');
+    };
+
+    window.closeLoginModal = () => {
+      document.getElementById('loginModal').classList.remove('open');
+    };
+
+    window.loginAdmin = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      if (!email || !pass) return alert("User ID మరియు Password రాయండి.");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        closeLoginModal();
+        updateAdminUI(true);
+      } catch (err) {
+        alert("Login Failed: " + err.message);
+      }
+    };
+
+    window.logoutAdmin = async () => {
+      try {
+        await signOut(auth);
+      } catch (err) {}
+      updateAdminUI(false);
+    };
+
+    window.switchTab = (tabId, btn) => {
+      currentTab = tabId;
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+      document.getElementById('sectionHeadingText').innerText = sectionTitles[tabId] || sectionTitles.catering;
+    };
+
+    window.orderWhatsApp = (msg) => {
+      window.open(`https://wa.me/919493331677?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
