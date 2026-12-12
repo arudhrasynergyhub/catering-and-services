@@ -28,6 +28,7 @@
       min-height: 100vh;
     }
 
+    /* Scrolling Ad Banner */
     .ad-ticker {
       background: linear-gradient(90deg, #b91c1c, #d97706, #b91c1c);
       color: #fff;
@@ -52,26 +53,51 @@
       100% { transform: translateX(-100%); }
     }
 
+    /* Header with Right-Aligned Small Admin Login */
     header {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: #fff;
-      padding: 22px 16px;
-      text-align: center;
+      padding: 20px 24px;
       border-bottom: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-spacer {
+      width: 110px;
     }
 
     header h1 {
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       font-weight: 800;
       color: #fbbf24;
+      text-align: center;
+      flex: 1;
     }
 
-    .header-actions {
-      margin-top: 12px;
+    .header-right {
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
+      min-width: 110px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        padding: 16px 14px;
+      }
+      .header-spacer {
+        display: none;
+      }
+      header h1 {
+        font-size: 1.55rem;
+      }
+      .header-right {
+        width: 100%;
+        justify-content: flex-end;
+      }
     }
 
     .btn {
@@ -85,6 +111,12 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 6px;
     }
 
     .btn-primary { background: var(--primary); color: #fff; }
@@ -143,6 +175,44 @@
 
     .section { display: none; }
     .section.active { display: block; }
+
+    /* Normal Placement Ad Banner */
+    .custom-ad-banner {
+      grid-column: 1 / -1;
+      background: linear-gradient(120deg, #1e293b, #92400e);
+      color: #fff;
+      border-radius: 14px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.14);
+      border-left: 6px solid #fbbf24;
+      flex-wrap: wrap;
+    }
+
+    .custom-ad-banner h3 {
+      font-size: 1.08rem;
+      color: #fde68a;
+      margin-bottom: 3px;
+    }
+
+    .custom-ad-banner p {
+      font-size: 0.88rem;
+      color: #f8fafc;
+    }
+
+    .ad-tag {
+      background: #fbbf24;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
     /* Top Catering Order Booking Box */
     .booking-box {
@@ -215,26 +285,56 @@
       margin-bottom: 12px;
     }
 
+    .admin-divider {
+      margin: 18px 0 14px;
+      padding-top: 16px;
+      border-top: 2px dashed #e5e7eb;
+    }
+
     .admin-form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
       margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #1f2937;
     }
 
     .form-group input, .form-group select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.98rem;
+    }
+
+    .ads-manage-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .ad-manage-item {
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      flex-wrap: wrap;
     }
 
     /* Filter Bar */
@@ -320,12 +420,12 @@
       margin-top: auto;
     }
 
-    /* Modal */
+    /* Larger Login Modal */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       z-index: 2000;
       align-items: center;
       justify-content: center;
@@ -336,24 +436,39 @@
 
     .modal-content {
       background: #fff;
-      padding: 22px;
-      border-radius: 12px;
+      padding: 28px 24px;
+      border-radius: 16px;
       width: 100%;
-      max-width: 400px;
+      max-width: 480px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+    }
+
+    .modal-content h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .modal-content .btn {
+      padding: 11px 20px;
+      font-size: 0.98rem;
     }
   </style>
 </head>
 <body>
 
-  <div class="ad-ticker" onclick="orderWhatsApp('వ్యాపార ప్రకటనల కోసం వివరాలు కావాలి')">
-    <div class="ad-track">📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి</div>
+  <!-- Top Scrolling Ad Banner -->
+  <div class="ad-ticker" id="topScrollingAd" onclick="orderWhatsApp(document.getElementById('adBannerText').innerText)">
+    <div class="ad-track" id="adBannerText">📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి</div>
   </div>
 
+  <!-- Header -->
   <header>
+    <div class="header-spacer"></div>
     <h1>ARUDHRA SYNERGY HUB</h1>
-    <div class="header-actions">
-      <button class="btn btn-dark" id="adminLoginBtn" onclick="openLoginModal()">🔐 Admin Login</button>
-      <button class="btn btn-danger" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">🚪 Logout Admin</button>
+    <div class="header-right">
+      <button class="btn btn-dark btn-sm" id="adminLoginBtn" onclick="openLoginModal()">🔐 Admin Login</button>
+      <button class="btn btn-danger btn-sm" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">🚪 Logout</button>
     </div>
   </header>
 
@@ -368,7 +483,10 @@
       <h2 id="sectionHeadingText">Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)</h2>
     </div>
 
-    <!-- Admin Add/Edit Box -->
+    <!-- Global Top Placement Ads (All Pages / Current Tab) -->
+    <div id="globalTopAds" style="display:grid; gap:12px; margin-bottom:16px;"></div>
+
+    <!-- Admin Panel -->
     <div class="admin-panel" id="adminPanel" style="display:none;">
       <h3 id="formTitle">➕ Add / Edit Item</h3>
       <input type="hidden" id="editItemId">
@@ -407,11 +525,43 @@
         <button class="btn btn-primary" onclick="saveItemToFirebase()">💾 Save</button>
         <button class="btn btn-dark" onclick="clearAdminForm()">Clear</button>
       </div>
+
+      <!-- Ads Manager (Ad / Scrolling + Page + Position) -->
+      <div class="admin-divider">
+        <h3>📢 Ads Manager (Ad / Scrolling, పేజీ & స్థానం)</h3>
+        <div class="admin-form-row">
+          <div class="form-group">
+            <label>యాడ్ టైప్ (Type)</label>
+            <select id="adTypeSelect">
+              <option value="ad">Normal Ad (బ్యానర్ యాడ్)</option>
+              <option value="scrolling">Scrolling Ad (స్క్రోలింగ్ యాడ్)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ఏ పేజీలో కనిపించాలి? (Show On)</label>
+            <select id="adPageSelect">
+              <option value="all">All Pages (అన్ని పేజీలలో)</option>
+              <option value="catering">Catering Menu</option>
+              <option value="loans">Loan Services</option>
+              <option value="online">Online Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>స్థానం (Position: top, bottom, 5, 10)</label>
+            <input type="text" id="adPositionInput" value="top" placeholder="top / bottom / 5">
+          </div>
+          <div class="form-group">
+            <label>యాడ్ మేటర్ / హెడ్డింగ్</label>
+            <input type="text" id="adTitleInput" placeholder="యాడ్ టెక్స్ట్ రాయండి">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveCustomAd()">➕ Save Ad</button>
+        <div class="ads-manage-list" id="adminAdsManageList"></div>
+      </div>
     </div>
 
     <!-- CATERING SECTION -->
     <div id="catering" class="section active">
-      <!-- Top Catering Order Booking Form -->
       <div class="booking-box">
         <h3 class="booking-title">కేటరింగ్ ఆర్డర్ బుకింగ్</h3>
         <div class="booking-grid">
@@ -471,22 +621,25 @@
     <div id="online" class="section">
       <div class="grid" id="onlineGrid"></div>
     </div>
+
+    <!-- Global Bottom Placement Ads -->
+    <div id="globalBottomAds" style="display:grid; gap:12px; margin-top:20px;"></div>
   </div>
 
-  <!-- Login Modal -->
+  <!-- Larger Login Modal -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
-      <h3 style="margin-bottom:12px;">🔐 Admin Login</h3>
+      <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); loginAdmin();" autocomplete="off">
         <div class="form-group">
           <label>User ID (Email)</label>
-          <input type="email" id="loginEmail" autocomplete="off" placeholder="మీ Email ID">
+          <input type="email" id="loginEmail" autocomplete="off" placeholder="మీ Email ID ఎంటర్ చేయండి">
         </div>
         <div class="form-group">
           <label>Password</label>
-          <input type="password" id="loginPassword" autocomplete="new-password" placeholder="మీ Password">
+          <input type="password" id="loginPassword" autocomplete="new-password" placeholder="మీ Password ఎంటర్ చేయండి">
         </div>
-        <div style="display:flex; gap:8px; margin-top:12px;">
+        <div style="display:flex; gap:10px; margin-top:16px;">
           <button type="submit" class="btn btn-primary">Login</button>
           <button type="button" class="btn btn-dark" onclick="closeLoginModal()">Cancel</button>
         </div>
@@ -517,6 +670,7 @@
     let isAdmin = false;
     let dbCatering = {};
     let dbServices = {};
+    let dbCustomAds = {};
     let currentTab = 'catering';
 
     const sectionTitles = {
@@ -580,6 +734,7 @@
       document.getElementById('adminLogoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('seedBtn').style.display = isAdmin ? 'inline-flex' : 'none';
       renderAll();
+      renderAdminAdsList();
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -596,7 +751,63 @@
       renderAll();
     });
 
+    onValue(ref(db, 'customAds'), (snap) => {
+      dbCustomAds = snap.val() || {};
+      renderAll();
+      renderAdminAdsList();
+    });
+
+    function getMatchingAds() {
+      return Object.entries(dbCustomAds)
+        .map(([id, ad]) => ({ id, ...ad }))
+        .filter(ad => {
+          const page = ad.page || 'all';
+          return page === 'all' || page === currentTab;
+        });
+    }
+
+    function renderScrollingBanner() {
+      const scrollingList = getMatchingAds().filter(ad => ad.adType === 'scrolling');
+      const trackEl = document.getElementById('adBannerText');
+      if (scrollingList.length > 0) {
+        trackEl.innerText = scrollingList.map(a => `📢 ${a.title}`).join('   •   ');
+      } else {
+        trackEl.innerText = "📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి";
+      }
+    }
+
+    function createNormalAdCard(ad) {
+      const div = document.createElement('div');
+      div.className = 'custom-ad-banner';
+      div.onclick = () => orderWhatsApp(`యాడ్ ఎంక్వైరీ: ${ad.title} గురించి వివరాలు కావాలి`);
+      div.innerHTML = `
+        <div>
+          <h3>📢 ${ad.title}</h3>
+          <p>వివరాల కోసం ఇక్కడ క్లిక్ చేయండి</p>
+        </div>
+        <span class="ad-tag">WhatsApp: 9493331677</span>
+      `;
+      return div;
+    }
+
     window.renderAll = () => {
+      renderScrollingBanner();
+
+      const globalTopAds = document.getElementById('globalTopAds');
+      const globalBottomAds = document.getElementById('globalBottomAds');
+      globalTopAds.innerHTML = '';
+      globalBottomAds.innerHTML = '';
+
+      const normalAds = getMatchingAds().filter(ad => ad.adType !== 'scrolling');
+      const topAds = normalAds.filter(a => String(a.position || '').toLowerCase().trim() === 'top');
+      const bottomAds = normalAds.filter(a => String(a.position || '').toLowerCase().trim() === 'bottom');
+      const numberedAds = normalAds
+        .map(a => ({ ...a, afterNum: parseInt(a.position, 10) }))
+        .filter(a => !isNaN(a.afterNum) && a.afterNum > 0);
+
+      topAds.forEach(ad => globalTopAds.appendChild(createNormalAdCard(ad)));
+      bottomAds.forEach(ad => globalBottomAds.appendChild(createNormalAdCard(ad)));
+
       const catGrid = document.getElementById('cateringGrid');
       const loansGrid = document.getElementById('loansGrid');
       const onlineGrid = document.getElementById('onlineGrid');
@@ -613,7 +824,7 @@
         ? catEntries.map(([id, item]) => ({ id, ...item, inDb: true }))
         : defaultItems.map((item, i) => ({ id: 'def_' + i, ...item, inDb: false }));
 
-      catItems.forEach(item => {
+      catItems.forEach((item, index) => {
         if (catFilter !== 'ALL' && item.category !== catFilter) return;
         if (search && !item.name.toLowerCase().includes(search)) return;
 
@@ -640,6 +851,13 @@
           </div>
         `;
         catGrid.appendChild(card);
+
+        if (currentTab === 'catering') {
+          const itemCount = index + 1;
+          numberedAds
+            .filter(ad => ad.afterNum === itemCount)
+            .forEach(ad => catGrid.appendChild(createNormalAdCard(ad)));
+        }
       });
 
       const srvEntries = Object.entries(dbServices);
@@ -647,7 +865,7 @@
         ? srvEntries.map(([id, item]) => ({ id, ...item, inDb: true }))
         : defaultServices.map((item, i) => ({ id: 'srv_' + i, ...item, inDb: false }));
 
-      srvItems.forEach(item => {
+      srvItems.forEach((item, idx) => {
         const imgUrl = item.img || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80';
         const displayText = item.desc ? `${item.title} - ${item.desc}` : item.title;
         const card = document.createElement('div');
@@ -669,9 +887,54 @@
             </div>
           </div>
         `;
-        if (item.type === 'loans') loansGrid.appendChild(card);
-        else onlineGrid.appendChild(card);
+        const targetGrid = item.type === 'loans' ? loansGrid : onlineGrid;
+        targetGrid.appendChild(card);
+
+        if (currentTab === item.type) {
+          numberedAds
+            .filter(ad => ad.afterNum === idx + 1)
+            .forEach(ad => targetGrid.appendChild(createNormalAdCard(ad)));
+        }
       });
+    };
+
+    window.saveCustomAd = async () => {
+      if (!isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
+      const adType = document.getElementById('adTypeSelect').value;
+      const page = document.getElementById('adPageSelect').value;
+      const position = document.getElementById('adPositionInput').value.trim() || 'top';
+      const title = document.getElementById('adTitleInput').value.trim();
+      if (!title) return alert("యాడ్ మేటర్ / హెడ్డింగ్ రాయండి.");
+
+      try {
+        await push(ref(db, 'customAds'), { adType, page, position, title });
+        document.getElementById('adTitleInput').value = '';
+        alert("యాడ్ సేవ్ అయింది!");
+      } catch (err) {
+        alert("యాడ్ సేవ్ కాలేదు: " + err.message);
+      }
+    };
+
+    window.renderAdminAdsList = () => {
+      const box = document.getElementById('adminAdsManageList');
+      if (!box) return;
+      box.innerHTML = '';
+      Object.entries(dbCustomAds).forEach(([id, ad]) => {
+        const row = document.createElement('div');
+        row.className = 'ad-manage-item';
+        row.innerHTML = `
+          <span><strong>[${ad.adType || 'ad'}]</strong> (${ad.page || 'all'} / ${ad.position || 'top'}) — ${ad.title}</span>
+          <button class="btn btn-danger btn-sm" onclick="deleteCustomAd('${id}')">🗑️ Delete</button>
+        `;
+        box.appendChild(row);
+      });
+    };
+
+    window.deleteCustomAd = async (id) => {
+      if (!isAdmin) return;
+      if (confirm("ఈ యాడ్ డిలీట్ చేయాలా?")) {
+        await remove(ref(db, `customAds/${id}`));
+      }
     };
 
     window.submitBookingWhatsApp = () => {
@@ -798,6 +1061,7 @@
       document.getElementById('loginEmail').value = '';
       document.getElementById('loginPassword').value = '';
       document.getElementById('loginModal').classList.add('open');
+      setTimeout(() => document.getElementById('loginEmail').focus(), 50);
     };
 
     window.closeLoginModal = () => {
@@ -831,6 +1095,7 @@
       document.getElementById(tabId).classList.add('active');
       if (btn) btn.classList.add('active');
       document.getElementById('sectionHeadingText').innerText = sectionTitles[tabId] || sectionTitles.catering;
+      renderAll();
     };
 
     window.orderWhatsApp = (msg) => {
