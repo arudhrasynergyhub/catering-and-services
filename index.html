@@ -89,7 +89,6 @@
 
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-whatsapp { background: #16a34a; color: #fff; }
     .btn-dark { background: #334155; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
 
@@ -258,7 +257,7 @@
 
     .card-footer {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-top: auto;
     }
@@ -325,7 +324,7 @@
       <h2 id="sectionHeadingText">Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)</h2>
     </div>
 
-    <!-- Simple Admin Add/Edit Box -->
+    <!-- Admin Add/Edit Box -->
     <div class="admin-panel" id="adminPanel" style="display:none;">
       <h3 id="formTitle">➕ Add / Edit Item</h3>
       <input type="hidden" id="editItemId">
@@ -352,8 +351,8 @@
           </select>
         </div>
         <div class="form-group">
-          <label>పేరు (Item / Service Name)</label>
-          <input type="text" id="itemName" placeholder="పేరు రాయండి">
+          <label>పేరు / మేటర్ (Item Name & Details)</label>
+          <input type="text" id="itemName" placeholder="పేరు లేదా వివరాలు రాయండి">
         </div>
         <div class="form-group">
           <label>ఫోటో లింక్ (Image URL)</label>
@@ -417,11 +416,11 @@
     </div>
   </div>
 
-  <a class="float-wa" href="https://wa.me/919493331677?text=నమస్కారం,%20వివరాలు%20కావాలి" target="_blank">💬 Enquiry / Details</a>
+  <a class="float-wa" href="https://wa.me/919493331677?text=నమస్కారం,%20వివరాలు%20కావాలి" target="_blank">💬 WhatsApp</a>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, update, remove, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, update, remove, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -496,6 +495,9 @@
       { type: "online", title: "Aadhaar & MeeSeva Services", desc: "ఆన్‌లైన్ ప్రభుత్వ సేవలు.", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80" }
     ];
 
+    // Track page visits in Firebase Realtime Database
+    runTransaction(ref(db, 'stats/visits'), (current) => (current || 0) + 1).catch(() => {});
+
     function updateAdminUI(loggedIn) {
       isAdmin = loggedIn;
       document.getElementById('adminPanel').style.display = isAdmin ? 'block' : 'none';
@@ -512,15 +514,11 @@
     onValue(ref(db, 'catering'), (snap) => {
       dbCatering = snap.val() || {};
       renderAll();
-    }, (err) => {
-      console.error("Catering read error:", err);
     });
 
     onValue(ref(db, 'services'), (snap) => {
       dbServices = snap.val() || {};
       renderAll();
-    }, (err) => {
-      console.error("Services read error:", err);
     });
 
     window.renderAll = () => {
@@ -558,13 +556,12 @@
               <span class="badge">${item.category}</span>
               <h3>${item.name}</h3>
             </div>
-            <div class="card-footer">
-              <button class="btn btn-whatsapp" onclick="orderWhatsApp('వివరాలు కావాలి: ${item.name}')">📲 Enquiry / Details</button>
-              ${isAdmin ? `
+            ${isAdmin ? `
+              <div class="card-footer">
                 <button class="btn btn-dark" onclick="startEditCatering('${item.id}', '${safeName}', '${safeCat}', '${safeImg}', ${item.inDb})">✏️ Edit</button>
                 <button class="btn btn-danger" onclick="removeCatering('${item.id}', ${item.inDb})">🗑️ Delete</button>
-              ` : ''}
-            </div>
+              </div>
+            ` : ''}
           </div>
         `;
         catGrid.appendChild(card);
@@ -577,6 +574,7 @@
 
       srvItems.forEach(item => {
         const imgUrl = item.img || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80';
+        const displayText = item.desc ? `${item.title} - ${item.desc}` : item.title;
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
@@ -587,13 +585,12 @@
               <h3>${item.title}</h3>
               <p>${item.desc || ''}</p>
             </div>
-            <div class="card-footer">
-              <button class="btn btn-whatsapp" onclick="orderWhatsApp('వివరాలు కావాలి: ${item.title}')">📲 Enquiry / Details</button>
-              ${isAdmin ? `
-                <button class="btn btn-dark" onclick="startEditService('${item.id}', '${encodeURIComponent(item.title)}', '${item.type}', '${encodeURIComponent(imgUrl)}', ${item.inDb})">✏️ Edit</button>
+            ${isAdmin ? `
+              <div class="card-footer">
+                <button class="btn btn-dark" onclick="startEditService('${item.id}', '${encodeURIComponent(displayText)}', '${item.type}', '${encodeURIComponent(imgUrl)}', ${item.inDb})">✏️ Edit</button>
                 <button class="btn btn-danger" onclick="removeService('${item.id}', ${item.inDb})">🗑️ Delete</button>
-              ` : ''}
-            </div>
+              </div>
+            ` : ''}
           </div>
         `;
         if (item.type === 'loans') loansGrid.appendChild(card);
@@ -620,9 +617,9 @@
         });
         await update(ref(db, 'services'), srvObj);
 
-        alert("ఐటమ్స్ Firebase లో సేవ్ అయ్యాయి! ఇక మీరు ప్రతి కార్డుపై Edit మరియు Delete చేయవచ్చు.");
+        alert("ఐటమ్స్ Firebase లో సేవ్ అయ్యాయి! ఇక ఏ ఐటమ్ అయినా Edit లేదా Delete చేయవచ్చు.");
       } catch (err) {
-        alert("Firebase లో సేవ్ అవ్వలేదు! కారణం: " + err.message + "\n\nFirebase -> Realtime Database -> Rules లో .write: \"auth != null\" ఉందో లేదో చెక్ చేయండి.");
+        alert("Firebase లో సేవ్ అవ్వలేదు: " + err.message);
       }
     };
 
@@ -633,7 +630,7 @@
       const category = document.getElementById('itemCategory').value;
       const name = document.getElementById('itemName').value.trim();
       const img = document.getElementById('itemImg').value.trim();
-      if (!name) return alert("పేరు రాయండి.");
+      if (!name) return alert("పేరు / మేటర్ రాయండి.");
 
       try {
         if (section === 'catering') {
@@ -641,12 +638,12 @@
           if (id) await set(ref(db, `catering/${id}`), payload);
           else await push(ref(db, 'catering'), payload);
         } else {
-          const payload = { type: section, title: name, desc: category, img: img || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80' };
+          const payload = { type: section, title: name, desc: '', img: img || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80' };
           if (id) await set(ref(db, `services/${id}`), payload);
           else await push(ref(db, 'services'), payload);
         }
         clearAdminForm();
-        alert("సేవ్ అయింది!");
+        alert("ఫోటో మరియు మేటర్ సేవ్ అయ్యాయి!");
       } catch (err) {
         alert("సేవ్ కాలేదు: " + err.message);
       }
@@ -661,14 +658,14 @@
       document.getElementById('itemCategory').value = cat;
       document.getElementById('itemName').value = name;
       document.getElementById('itemImg').value = img;
-      document.getElementById('formTitle').innerText = "✏️ Edit Catering Item";
+      document.getElementById('formTitle').innerText = "✏️ Edit Item (ఫోటో & మేటర్ మార్చండి)";
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.removeCatering = async (id, inDb) => {
       if (!isAdmin) return;
       if (!inDb) {
-        return alert("ఈ ఐటమ్ ఇంకా Firebase లో సేవ్ అవ్వలేదు. ముందుగా 'Load Default Items to Firebase' నొక్కండి లేదా Save ద్వారా కొత్త ఐటమ్ యాడ్ చేయండి.");
+        return alert("ముందుగా 'Load Default Items to Firebase' నొక్కండి, ఆ తర్వాత Delete చేయవచ్చు.");
       }
       if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
         try {
@@ -679,13 +676,13 @@
       }
     };
 
-    window.startEditService = (id, encTitle, type, encImg, inDb) => {
+    window.startEditService = (id, encText, type, encImg, inDb) => {
       document.getElementById('editItemId').value = inDb ? id : '';
       document.getElementById('itemSection').value = type || 'loans';
       document.getElementById('itemCategory').value = 'Service';
-      document.getElementById('itemName').value = decodeURIComponent(encTitle);
+      document.getElementById('itemName').value = decodeURIComponent(encText);
       document.getElementById('itemImg').value = decodeURIComponent(encImg);
-      document.getElementById('formTitle').innerText = "✏️ Edit Service";
+      document.getElementById('formTitle').innerText = "✏️ Edit Service (ఫోటో & మేటర్ మార్చండి)";
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
