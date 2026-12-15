@@ -26,6 +26,8 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .ad-ticker {
@@ -135,8 +137,10 @@
 
     .container {
       max-width: 1200px;
+      width: 100%;
       margin: 0 auto;
-      padding: 18px 16px 60px;
+      padding: 18px 16px 40px;
+      flex: 1;
     }
 
     .section-banner {
@@ -423,6 +427,20 @@
     .card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
     .card-footer { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 
+    footer {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 18px 16px;
+      text-align: center;
+      border-top: 3px solid var(--primary);
+    }
+
+    footer .footer-main {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
     .maintenance-box {
       display: none;
       max-width: 640px;
@@ -466,8 +484,8 @@
 </head>
 <body>
 
-  <!-- Top Scrolling Ad Banner -->
-  <div class="ad-ticker" id="topScrollingAd" onclick="orderWhatsApp(document.getElementById('adBannerText').innerText)">
+  <!-- Top Scrolling Ad Banner: Opens WhatsApp with Ad Inquiry message -->
+  <div class="ad-ticker" id="topScrollingAd" onclick="orderWhatsApp('మా కంపెనీ/సంస్థ కోసం మీ సైట్‌లో ప్రకటన ఇవ్వండి')">
     <div class="ad-track" id="adBannerText">📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి</div>
   </div>
 
@@ -496,7 +514,7 @@
 
       <div id="globalTopAds" style="display:grid; gap:12px; margin-bottom:16px;"></div>
 
-      <!-- Admin Panel (Matches 2nd Screenshot Layout + Position Dropdown + Photo Upload) -->
+      <!-- Admin Panel -->
       <div class="admin-panel" id="adminPanel" style="display:none;">
         <div class="admin-top-bar">
           <div>
@@ -567,12 +585,15 @@
             </div>
             <div class="form-group">
               <label>స్థానం (Position)</label>
-              <select id="adPositionInput">
+              <select id="adPositionSelect" onchange="toggleCustomAdNumberInput()">
                 <option value="top">top</option>
                 <option value="bottom">bottom</option>
-                <option value="5">5</option>
-                <option value="10">10</option>
+                <option value="number">number</option>
               </select>
+            </div>
+            <div class="form-group" id="customAdNumberBox" style="display:none;">
+              <label>నెంబర్ ఎంటర్ చేయండి (Item No.)</label>
+              <input type="number" id="adCustomNumberInput" min="1" placeholder="ఉదా: 3, 7, 12">
             </div>
             <div class="form-group">
               <label>యాడ్ మేటర్ / హెడ్డింగ్</label>
@@ -663,6 +684,11 @@
     </div>
   </div>
 
+  <!-- Copyright Footer -->
+  <footer>
+    <div class="footer-main">All rights reserved © arudhrasynergyhub 2026</div>
+  </footer>
+
   <!-- Maintenance Screen for Visitors -->
   <div class="maintenance-box" id="cateringMaintenanceScreen">
     <h2>🔧 సైట్ తాత్కాలికంగా నిర్వహణలో ఉంది (Under Maintenance)</h2>
@@ -675,7 +701,7 @@
     </button>
   </div>
 
-  <!-- Admin Login Modal: Shows "Please enter 5 digit code" while signing in with Email & Password -->
+  <!-- Admin Login Modal -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
@@ -753,6 +779,19 @@
     window.dbCustomAds = {};
     window.currentTab = "catering";
     window.currentAdPhotoBase64 = "";
+
+    window.toggleCustomAdNumberInput = function() {
+      const sel = document.getElementById("adPositionSelect");
+      const numBox = document.getElementById("customAdNumberBox");
+      if (!sel || !numBox) return;
+      numBox.style.display = sel.value === "number" ? "block" : "none";
+      if (sel.value === "number") {
+        setTimeout(() => {
+          const inp = document.getElementById("adCustomNumberInput");
+          if (inp) inp.focus();
+        }, 50);
+      }
+    };
 
     window.orderWhatsApp = function(msg) {
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg || "నమస్కారం, వివరాలు కావాలి."), "_blank");
@@ -891,7 +930,7 @@
     function createNormalAdCard(ad) {
       const div = document.createElement("div");
       div.className = "custom-ad-banner";
-      div.onclick = () => window.orderWhatsApp("యాడ్ ఎంక్వైరీ: " + ad.title + " గురించి వివరాలు కావాలి");
+      div.onclick = () => window.orderWhatsApp("మా కంపెనీ/సంస్థ కోసం మీ సైట్‌లో ప్రకటన ఇవ్వండి (" + ad.title + ")");
       const photoHtml = ad.photo ? `<img src="${ad.photo}" alt="${ad.title}" class="custom-ad-photo">` : "";
       div.innerHTML = `
         <div class="custom-ad-banner-left">
@@ -1084,7 +1123,15 @@
         if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
         const adType = document.getElementById("adTypeSelect").value;
         const page = document.getElementById("adPageSelect").value;
-        const position = document.getElementById("adPositionInput").value || "top";
+        const posChoice = document.getElementById("adPositionSelect").value;
+        let position = posChoice;
+        if (posChoice === "number") {
+          const numVal = parseInt(document.getElementById("adCustomNumberInput").value, 10);
+          if (isNaN(numVal) || numVal < 1) {
+            return alert("దయచేసి 1 కంటే ఎక్కువ నెంబర్ ఎంటర్ చేయండి.");
+          }
+          position = String(numVal);
+        }
         const title = document.getElementById("adTitleInput").value.trim();
         if (!title) return alert("యాడ్ మేటర్ / హెడ్డింగ్ రాయండి.");
 
@@ -1097,6 +1144,9 @@
             photo: window.currentAdPhotoBase64 || ""
           });
           document.getElementById("adTitleInput").value = "";
+          document.getElementById("adCustomNumberInput").value = "";
+          document.getElementById("adPositionSelect").value = "top";
+          window.toggleCustomAdNumberInput();
           window.clearAdPhotoFile();
           alert("యాడ్ సేవ్ అయింది!");
         } catch (err) {
