@@ -81,6 +81,8 @@
       display: flex;
       justify-content: flex-end;
       min-width: 110px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 700px) {
@@ -125,6 +127,8 @@
     .btn-whatsapp:hover { background: #15803d; }
     .btn-dark { background: #334155; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
+    .btn-warning { background: #f59e0b; color: #111827; }
+    .btn-success { background: #059669; color: #fff; }
 
     .nav-tabs {
       display: flex;
@@ -285,6 +289,19 @@
       margin-bottom: 12px;
     }
 
+    .admin-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
     .admin-divider {
       margin: 18px 0 14px;
       padding-top: 16px;
@@ -420,6 +437,32 @@
       margin-top: auto;
     }
 
+    /* Maintenance Box */
+    .maintenance-box {
+      display: none;
+      max-width: 640px;
+      margin: 40px auto;
+      background: #fff;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .maintenance-box h2 {
+      font-size: 1.5rem;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .maintenance-box p {
+      font-size: 0.98rem;
+      color: #374151;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
     /* Larger Login Modal */
     .modal {
       display: none;
@@ -467,41 +510,150 @@
     <div class="header-spacer"></div>
     <h1>ARUDHRA SYNERGY HUB</h1>
     <div class="header-right">
+      <span id="cateringMaintBadge" class="btn btn-sm btn-warning" style="display:none; cursor:default;">🔧 Maintenance ON</span>
       <button class="btn btn-dark btn-sm" id="adminLoginBtn" onclick="openLoginModal()">🔐 Admin Login</button>
       <button class="btn btn-danger btn-sm" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">🚪 Logout</button>
     </div>
   </header>
 
-  <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('catering', this)">🍛 Catering Menu (Items)</button>
-    <button class="tab-btn" onclick="switchTab('loans', this)">💰 Loan Services</button>
-    <button class="tab-btn" onclick="switchTab('online', this)">💻 Online Services</button>
-  </div>
-
-  <div class="container">
-    <div class="section-banner">
-      <h2 id="sectionHeadingText">Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)</h2>
+  <div id="publicSiteContent">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('catering', this)">🍛 Catering Menu (Items)</button>
+      <button class="tab-btn" onclick="switchTab('loans', this)">💰 Loan Services</button>
+      <button class="tab-btn" onclick="switchTab('online', this)">💻 Online Services</button>
     </div>
 
-    <!-- Global Top Placement Ads (All Pages / Current Tab) -->
-    <div id="globalTopAds" style="display:grid; gap:12px; margin-bottom:16px;"></div>
+    <div class="container">
+      <div class="section-banner">
+        <h2 id="sectionHeadingText">Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)</h2>
+      </div>
 
-    <!-- Admin Panel -->
-    <div class="admin-panel" id="adminPanel" style="display:none;">
-      <h3 id="formTitle">➕ Add / Edit Item</h3>
-      <input type="hidden" id="editItemId">
-      <div class="admin-form-row">
-        <div class="form-group">
-          <label>విభాగం (Section)</label>
-          <select id="itemSection">
-            <option value="catering">Catering Menu</option>
-            <option value="loans">Loan Services</option>
-            <option value="online">Online Services</option>
-          </select>
+      <!-- Global Top Placement Ads (All Pages / Current Tab) -->
+      <div id="globalTopAds" style="display:grid; gap:12px; margin-bottom:16px;"></div>
+
+      <!-- Admin Panel -->
+      <div class="admin-panel" id="adminPanel" style="display:none;">
+        <div class="admin-top-bar">
+          <div>
+            <strong style="color:#92400e;">⚙️ Site Settings (Firebase)</strong>
+            <div style="font-size:0.82rem; color:#4b5563;">Maintenance Mode ఆన్ చేస్తే సాధారణ యూజర్లకు సైట్ నిర్వహణలో ఉందని కనిపిస్తుంది.</div>
+          </div>
+          <button type="button" class="btn btn-warning" id="cateringMaintToggleBtn" onclick="toggleCateringMaintenance()">
+            🔧 Maintenance Mode: OFF
+          </button>
         </div>
-        <div class="form-group">
-          <label>కేటగిరీ (Category)</label>
-          <select id="itemCategory">
+
+        <h3 id="formTitle">➕ Add / Edit Item</h3>
+        <input type="hidden" id="editItemId">
+        <div class="admin-form-row">
+          <div class="form-group">
+            <label>విభాగం (Section)</label>
+            <select id="itemSection">
+              <option value="catering">Catering Menu</option>
+              <option value="loans">Loan Services</option>
+              <option value="online">Online Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>కేటగిరీ (Category)</label>
+            <select id="itemCategory">
+              <option value="Curries (కూరలు)">Curries (కూరలు)</option>
+              <option value="Fries (వేపుళ్లు)">Fries (వేపుళ్లు)</option>
+              <option value="Rice & Biryani (రైస్ & బిర్యానీ)">Rice & Biryani (రైస్ & బిర్యానీ)</option>
+              <option value="Dal & Sambar (పప్పు & సాంబార్)">Dal & Sambar (పప్పు & సాంబార్)</option>
+              <option value="Sweets & Hot (స్వీట్స్ & హాట్)">Sweets & Hot (స్వీట్స్ & హాట్)</option>
+              <option value="Tiffins & Snacks (టిఫిన్స్)">Tiffins & Snacks (టిఫిన్స్)</option>
+              <option value="Chutneys & Pickles (పచ్చళ్లు)">Chutneys & Pickles (పచ్చళ్లు)</option>
+              <option value="Service">Service</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>పేరు / మేటర్ (Item Name & Details)</label>
+            <input type="text" id="itemName" placeholder="పేరు లేదా వివరాలు రాయండి">
+          </div>
+          <div class="form-group">
+            <label>ఫోటో లింక్ (Image URL)</label>
+            <input type="text" id="itemImg" placeholder="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="saveItemToFirebase()">💾 Save</button>
+          <button class="btn btn-dark" onclick="clearAdminForm()">Clear</button>
+        </div>
+
+        <!-- Ads Manager (Ad / Scrolling + Page + Position) -->
+        <div class="admin-divider">
+          <h3>📢 Ads Manager (Ad / Scrolling, పేజీ & స్థానం)</h3>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label>యాడ్ టైప్ (Type)</label>
+              <select id="adTypeSelect">
+                <option value="ad">Normal Ad (బ్యానర్ యాడ్)</option>
+                <option value="scrolling">Scrolling Ad (స్క్రోలింగ్ యాడ్)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ఏ పేజీలో కనిపించాలి? (Show On)</label>
+              <select id="adPageSelect">
+                <option value="all">All Pages (అన్ని పేజీలలో)</option>
+                <option value="catering">Catering Menu</option>
+                <option value="loans">Loan Services</option>
+                <option value="online">Online Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>స్థానం (Position: top, bottom, 5, 10)</label>
+              <input type="text" id="adPositionInput" value="top" placeholder="top / bottom / 5">
+            </div>
+            <div class="form-group">
+              <label>యాడ్ మేటర్ / హెడ్డింగ్</label>
+              <input type="text" id="adTitleInput" placeholder="యాడ్ టెక్స్ట్ రాయండి">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveCustomAd()">➕ Save Ad</button>
+          <div class="ads-manage-list" id="adminAdsManageList"></div>
+        </div>
+      </div>
+
+      <!-- CATERING SECTION -->
+      <div id="catering" class="section active">
+        <div class="booking-box">
+          <h3 class="booking-title">కేటరింగ్ ఆర్డర్ బుకింగ్</h3>
+          <div class="booking-grid">
+            <div class="booking-field">
+              <label for="bookName">పేరు</label>
+              <input type="text" id="bookName" placeholder="పేరు రాయండి">
+            </div>
+            <div class="booking-field">
+              <label for="bookItems">ఐటమ్స్</label>
+              <input type="text" id="bookItems" placeholder="ఐటమ్స్ రాయండి">
+            </div>
+            <div class="booking-field">
+              <label for="bookCount">ఎంతమందికి</label>
+              <input type="text" id="bookCount" placeholder="ఉదా: 50">
+            </div>
+            <div class="booking-field">
+              <label for="bookDate">తేదీ</label>
+              <input type="date" id="bookDate">
+            </div>
+          </div>
+          <div class="booking-row-2">
+            <div class="booking-field">
+              <label for="bookAddress">అడ్రస్</label>
+              <input type="text" id="bookAddress" placeholder="అడ్రస్ రాయండి">
+            </div>
+            <div>
+              <button class="btn btn-whatsapp" onclick="submitBookingWhatsApp()">
+                💬 WhatsApp ఆర్డర్ పంపండి
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="🔍 ఐటమ్ వెతకండి..." onkeyup="renderAll()">
+          <select id="categoryFilter" onchange="renderAll()">
+            <option value="ALL">అన్ని కేటగిరీలు (All Categories)</option>
             <option value="Curries (కూరలు)">Curries (కూరలు)</option>
             <option value="Fries (వేపుళ్లు)">Fries (వేపుళ్లు)</option>
             <option value="Rice & Biryani (రైస్ & బిర్యానీ)">Rice & Biryani (రైస్ & బిర్యానీ)</option>
@@ -509,121 +661,37 @@
             <option value="Sweets & Hot (స్వీట్స్ & హాట్)">Sweets & Hot (స్వీట్స్ & హాట్)</option>
             <option value="Tiffins & Snacks (టిఫిన్స్)">Tiffins & Snacks (టిఫిన్స్)</option>
             <option value="Chutneys & Pickles (పచ్చళ్లు)">Chutneys & Pickles (పచ్చళ్లు)</option>
-            <option value="Service">Service</option>
           </select>
+          <button class="btn btn-primary" id="seedBtn" style="display:none;" onclick="loadDefaultToFirebase()">📥 Load Default Items to Firebase</button>
         </div>
-        <div class="form-group">
-          <label>పేరు / మేటర్ (Item Name & Details)</label>
-          <input type="text" id="itemName" placeholder="పేరు లేదా వివరాలు రాయండి">
-        </div>
-        <div class="form-group">
-          <label>ఫోటో లింక్ (Image URL)</label>
-          <input type="text" id="itemImg" placeholder="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80">
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="saveItemToFirebase()">💾 Save</button>
-        <button class="btn btn-dark" onclick="clearAdminForm()">Clear</button>
+        <div class="grid" id="cateringGrid"></div>
       </div>
 
-      <!-- Ads Manager (Ad / Scrolling + Page + Position) -->
-      <div class="admin-divider">
-        <h3>📢 Ads Manager (Ad / Scrolling, పేజీ & స్థానం)</h3>
-        <div class="admin-form-row">
-          <div class="form-group">
-            <label>యాడ్ టైప్ (Type)</label>
-            <select id="adTypeSelect">
-              <option value="ad">Normal Ad (బ్యానర్ యాడ్)</option>
-              <option value="scrolling">Scrolling Ad (స్క్రోలింగ్ యాడ్)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>ఏ పేజీలో కనిపించాలి? (Show On)</label>
-            <select id="adPageSelect">
-              <option value="all">All Pages (అన్ని పేజీలలో)</option>
-              <option value="catering">Catering Menu</option>
-              <option value="loans">Loan Services</option>
-              <option value="online">Online Services</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>స్థానం (Position: top, bottom, 5, 10)</label>
-            <input type="text" id="adPositionInput" value="top" placeholder="top / bottom / 5">
-          </div>
-          <div class="form-group">
-            <label>యాడ్ మేటర్ / హెడ్డింగ్</label>
-            <input type="text" id="adTitleInput" placeholder="యాడ్ టెక్స్ట్ రాయండి">
-          </div>
-        </div>
-        <button class="btn btn-primary" onclick="saveCustomAd()">➕ Save Ad</button>
-        <div class="ads-manage-list" id="adminAdsManageList"></div>
+      <!-- LOANS SECTION -->
+      <div id="loans" class="section">
+        <div class="grid" id="loansGrid"></div>
       </div>
+
+      <!-- ONLINE SECTION -->
+      <div id="online" class="section">
+        <div class="grid" id="onlineGrid"></div>
+      </div>
+
+      <!-- Global Bottom Placement Ads -->
+      <div id="globalBottomAds" style="display:grid; gap:12px; margin-top:20px;"></div>
     </div>
+  </div>
 
-    <!-- CATERING SECTION -->
-    <div id="catering" class="section active">
-      <div class="booking-box">
-        <h3 class="booking-title">కేటరింగ్ ఆర్డర్ బుకింగ్</h3>
-        <div class="booking-grid">
-          <div class="booking-field">
-            <label for="bookName">పేరు</label>
-            <input type="text" id="bookName" placeholder="పేరు రాయండి">
-          </div>
-          <div class="booking-field">
-            <label for="bookItems">ఐటమ్స్</label>
-            <input type="text" id="bookItems" placeholder="ఐటమ్స్ రాయండి">
-          </div>
-          <div class="booking-field">
-            <label for="bookCount">ఎంతమందికి</label>
-            <input type="text" id="bookCount" placeholder="ఉదా: 50">
-          </div>
-          <div class="booking-field">
-            <label for="bookDate">తేదీ</label>
-            <input type="date" id="bookDate">
-          </div>
-        </div>
-        <div class="booking-row-2">
-          <div class="booking-field">
-            <label for="bookAddress">అడ్రస్</label>
-            <input type="text" id="bookAddress" placeholder="అడ్రస్ రాయండి">
-          </div>
-          <div>
-            <button class="btn btn-whatsapp" onclick="submitBookingWhatsApp()">
-              💬 WhatsApp ఆర్డర్ పంపండి
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="filter-bar">
-        <input type="text" id="searchInput" placeholder="🔍 ఐటమ్ వెతకండి..." onkeyup="renderAll()">
-        <select id="categoryFilter" onchange="renderAll()">
-          <option value="ALL">అన్ని కేటగిరీలు (All Categories)</option>
-          <option value="Curries (కూరలు)">Curries (కూరలు)</option>
-          <option value="Fries (వేపుళ్లు)">Fries (వేపుళ్లు)</option>
-          <option value="Rice & Biryani (రైస్ & బిర్యానీ)">Rice & Biryani (రైస్ & బిర్యానీ)</option>
-          <option value="Dal & Sambar (పప్పు & సాంబార్)">Dal & Sambar (పప్పు & సాంబార్)</option>
-          <option value="Sweets & Hot (స్వీట్స్ & హాట్)">Sweets & Hot (స్వీట్స్ & హాట్)</option>
-          <option value="Tiffins & Snacks (టిఫిన్స్)">Tiffins & Snacks (టిఫిన్స్)</option>
-          <option value="Chutneys & Pickles (పచ్చళ్లు)">Chutneys & Pickles (పచ్చళ్లు)</option>
-        </select>
-        <button class="btn btn-primary" id="seedBtn" style="display:none;" onclick="loadDefaultToFirebase()">📥 Load Default Items to Firebase</button>
-      </div>
-      <div class="grid" id="cateringGrid"></div>
-    </div>
-
-    <!-- LOANS SECTION -->
-    <div id="loans" class="section">
-      <div class="grid" id="loansGrid"></div>
-    </div>
-
-    <!-- ONLINE SECTION -->
-    <div id="online" class="section">
-      <div class="grid" id="onlineGrid"></div>
-    </div>
-
-    <!-- Global Bottom Placement Ads -->
-    <div id="globalBottomAds" style="display:grid; gap:12px; margin-top:20px;"></div>
+  <!-- Maintenance Screen for Visitors -->
+  <div class="maintenance-box" id="cateringMaintenanceScreen">
+    <h2>🔧 సైట్ తాత్కాలికంగా నిర్వహణలో ఉంది (Under Maintenance)</h2>
+    <p>
+      అప్‌డేట్ లేదా మెయింటెనెన్స్ కారణంగా ARUDHRA SYNERGY HUB వెబ్‌సైట్ కొద్దిసేపు నిర్వహణలో ఉంది.
+      త్వరలోనే తిరిగి అందుబాటులోకి వస్తుంది. అత్యవసర బుకింగ్/వివరాల కోసం WhatsApp చేయండి.
+    </p>
+    <button class="btn btn-whatsapp" onclick="orderWhatsApp('నమస్కారం, సైట్ మెయింటెనెన్స్‌లో ఉంది—నాకు వివరాలు కావాలి.')">
+      💬 WhatsApp: 9493331677
+    </button>
   </div>
 
   <!-- Larger Login Modal -->
@@ -668,6 +736,7 @@
     const auth = getAuth(app);
 
     let isAdmin = false;
+    let isCateringMaintenance = false;
     let dbCatering = {};
     let dbServices = {};
     let dbCustomAds = {};
@@ -727,12 +796,36 @@
 
     runTransaction(ref(db, 'stats/visits'), (current) => (current || 0) + 1).catch(() => {});
 
+    function applyMaintenanceVisibility() {
+      const maintBtn = document.getElementById('cateringMaintToggleBtn');
+      const maintBadge = document.getElementById('cateringMaintBadge');
+      const publicContent = document.getElementById('publicSiteContent');
+      const maintScreen = document.getElementById('cateringMaintenanceScreen');
+
+      if (maintBtn) {
+        maintBtn.textContent = isCateringMaintenance ? '🔧 Maintenance Mode: ON' : '🔧 Maintenance Mode: OFF';
+        maintBtn.className = isCateringMaintenance ? 'btn btn-success' : 'btn btn-warning';
+      }
+      if (maintBadge) {
+        maintBadge.style.display = isCateringMaintenance ? 'inline-flex' : 'none';
+      }
+
+      if (isCateringMaintenance && !isAdmin) {
+        publicContent.style.display = 'none';
+        maintScreen.style.display = 'block';
+      } else {
+        publicContent.style.display = 'block';
+        maintScreen.style.display = 'none';
+      }
+    }
+
     function updateAdminUI(loggedIn) {
       isAdmin = loggedIn;
       document.getElementById('adminPanel').style.display = isAdmin ? 'block' : 'none';
       document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
       document.getElementById('adminLogoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('seedBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+      applyMaintenanceVisibility();
       renderAll();
       renderAdminAdsList();
     }
@@ -740,6 +833,24 @@
     onAuthStateChanged(auth, (user) => {
       updateAdminUI(!!user);
     });
+
+    onValue(ref(db, 'settings/maintenanceMode'), (snap) => {
+      isCateringMaintenance = !!snap.val();
+      applyMaintenanceVisibility();
+    });
+
+    window.toggleCateringMaintenance = async () => {
+      if (!isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
+      const nextVal = !isCateringMaintenance;
+      try {
+        await set(ref(db, 'settings/maintenanceMode'), nextVal);
+        isCateringMaintenance = nextVal;
+        applyMaintenanceVisibility();
+        alert(nextVal ? "Maintenance Mode ON అయింది (యూజర్లకు నిర్వహణ మెసేజ్ కనిపిస్తుంది)." : "Maintenance Mode OFF అయింది (సైట్ సాధారణంగా పనిచేస్తుంది).");
+      } catch (err) {
+        alert("మార్పు సేవ్ కాలేదు: " + err.message);
+      }
+    };
 
     onValue(ref(db, 'catering'), (snap) => {
       dbCatering = snap.val() || {};
