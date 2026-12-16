@@ -624,15 +624,15 @@
           <div class="booking-grid">
             <div class="booking-field">
               <label for="bookName">పేరు *</label>
-              <input type="text" id="bookName" required placeholder="పేరు రాయండి">
+              <input type="text" id="bookName" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div class="booking-field">
               <label for="bookItems">ఐటమ్స్ *</label>
-              <input type="text" id="bookItems" required placeholder="ఐటమ్స్ రాయండి">
+              <input type="text" id="bookItems" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div class="booking-field">
               <label for="bookCount">ఎంతమందికి *</label>
-              <input type="text" id="bookCount" required placeholder="ఉదా: 50">
+              <input type="number" id="bookCount" required min="10" step="1" inputmode="numeric" placeholder="కనీసం 10 (ఉదా: 50)">
             </div>
             <div class="booking-field">
               <label for="bookDate">తేదీ *</label>
@@ -642,7 +642,7 @@
           <div class="booking-row-2">
             <div class="booking-field">
               <label for="bookAddress">అడ్రస్ *</label>
-              <input type="text" id="bookAddress" required placeholder="అడ్రస్ రాయండి">
+              <input type="text" id="bookAddress" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div>
               <button type="submit" class="btn btn-whatsapp">
@@ -727,6 +727,28 @@
 
   <script>
     const WA_NUMBER = "919493331677";
+
+    function getTodayISTDateString() {
+      const now = new Date();
+      const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const y = ist.getFullYear();
+      const m = String(ist.getMonth() + 1).padStart(2, "0");
+      const d = String(ist.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    (function initBookingDateLimits() {
+      const dateInput = document.getElementById("bookDate");
+      if (dateInput) {
+        dateInput.min = getTodayISTDateString();
+      }
+      const countInput = document.getElementById("bookCount");
+      if (countInput) {
+        countInput.addEventListener("input", function() {
+          this.value = this.value.replace(/[^0-9]/g, "");
+        });
+      }
+    })();
 
     const sectionTitles = {
       catering: "Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)",
@@ -817,12 +839,40 @@
     window.submitBookingWhatsApp = function() {
       const name = document.getElementById("bookName").value.trim();
       const items = document.getElementById("bookItems").value.trim();
-      const count = document.getElementById("bookCount").value.trim();
+      const countRaw = document.getElementById("bookCount").value.trim();
+      const countNum = parseInt(countRaw, 10);
       const date = document.getElementById("bookDate").value;
       const address = document.getElementById("bookAddress").value.trim();
+      const todayStr = getTodayISTDateString();
 
-      if (!name || !items || !count || !date || !address) {
-        alert("దయచేసి పేరు, ఐటమ్స్, ఎంతమందికి, తేదీ మరియు అడ్రస్ — అన్ని వివరాలు నింపిన తర్వాతే WhatsApp ఆర్డర్ పంపండి.");
+      if (name.length < 4) {
+        alert("దయచేసి పేరు కనీసం 4 అక్షరాలు రాయండి.");
+        document.getElementById("bookName").focus();
+        return;
+      }
+      if (items.length < 4) {
+        alert("దయచేసి ఐటమ్స్ కనీసం 4 అక్షరాలు రాయండి.");
+        document.getElementById("bookItems").focus();
+        return;
+      }
+      if (!/^\d+$/.test(countRaw) || isNaN(countNum) || countNum < 10) {
+        alert("ఎంతమందికి అనే చోట కేవలం నంబర్లు మరియు కనీసం 10 లేదా అంతకంటే ఎక్కువ రాయండి.");
+        document.getElementById("bookCount").focus();
+        return;
+      }
+      if (!date) {
+        alert("దయచేసి తేదీ ఎంచుకోండి.");
+        document.getElementById("bookDate").focus();
+        return;
+      }
+      if (date < todayStr) {
+        alert("గత తేదీలు (Old dates) అనుమతించబడవు. నేటి తేదీ లేదా భవిష్యత్తు తేదీ ఎంచుకోండి.");
+        document.getElementById("bookDate").focus();
+        return;
+      }
+      if (address.length < 4) {
+        alert("దయచేసి అడ్రస్ కనీసం 4 అక్షరాలు రాయండి.");
+        document.getElementById("bookAddress").focus();
         return;
       }
 
@@ -830,7 +880,7 @@
         "నమస్కారం, కేటరింగ్ వివరాలు / బుకింగ్:\n" +
         "• పేరు: " + name + "\n" +
         "• ఐటమ్స్: " + items + "\n" +
-        "• ఎంతమందికి: " + count + "\n" +
+        "• ఎంతమందికి: " + countNum + "\n" +
         "• తేదీ: " + date + "\n" +
         "• అడ్రస్: " + address;
 
