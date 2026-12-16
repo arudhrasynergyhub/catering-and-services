@@ -552,11 +552,11 @@
           </div>
           <div class="form-group">
             <label>పేరు / మేటర్ (Item Name & Details)</label>
-            <input type="text" id="itemName" placeholder="పేరు లేదా వివరాలు రాయండి">
+            <input type="text" id="itemName" autocomplete="off" placeholder="పేరు లేదా వివరాలు రాయండి">
           </div>
           <div class="form-group">
             <label>ఫోటో లింక్ (Image URL)</label>
-            <input type="text" id="itemImg" placeholder="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80">
+            <input type="text" id="itemImg" autocomplete="off" placeholder="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80">
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -597,7 +597,7 @@
             </div>
             <div class="form-group">
               <label>యాడ్ మేటర్ / హెడ్డింగ్</label>
-              <input type="text" id="adTitleInput" placeholder="యాడ్ టెక్స్ట్ రాయండి">
+              <input type="text" id="adTitleInput" autocomplete="off" placeholder="యాడ్ టెక్స్ట్ రాయండి">
             </div>
           </div>
 
@@ -619,30 +619,30 @@
 
       <!-- CATERING SECTION -->
       <div id="catering" class="section active">
-        <form class="booking-box" onsubmit="event.preventDefault(); submitBookingWhatsApp();">
+        <form class="booking-box" autocomplete="off" onsubmit="event.preventDefault(); submitBookingWhatsApp();">
           <h3 class="booking-title">కేటరింగ్ ఆర్డర్ బుకింగ్</h3>
           <div class="booking-grid">
             <div class="booking-field">
               <label for="bookName">పేరు *</label>
-              <input type="text" id="bookName" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
+              <input type="text" id="bookName" name="ash_field_1" autocomplete="off" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div class="booking-field">
               <label for="bookItems">ఐటమ్స్ *</label>
-              <input type="text" id="bookItems" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
+              <input type="text" id="bookItems" name="ash_field_2" autocomplete="off" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div class="booking-field">
               <label for="bookCount">ఎంతమందికి *</label>
-              <input type="number" id="bookCount" required min="10" step="1" inputmode="numeric" placeholder="కనీసం 10 (ఉదా: 50)">
+              <input type="number" id="bookCount" name="ash_field_3" autocomplete="off" required min="10" step="1" inputmode="numeric" placeholder="కనీసం 10 (ఉదా: 50)">
             </div>
             <div class="booking-field">
               <label for="bookDate">తేదీ *</label>
-              <input type="date" id="bookDate" required>
+              <input type="date" id="bookDate" name="ash_field_4" autocomplete="off" required>
             </div>
           </div>
           <div class="booking-row-2">
             <div class="booking-field">
               <label for="bookAddress">అడ్రస్ *</label>
-              <input type="text" id="bookAddress" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
+              <input type="text" id="bookAddress" name="ash_field_5" autocomplete="off" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-whatsapp">
@@ -654,7 +654,7 @@
         </form>
 
         <div class="filter-bar">
-          <input type="text" id="searchInput" placeholder="🔍 ఐటమ్ వెతకండి..." onkeyup="renderAll()">
+          <input type="text" id="searchInput" autocomplete="off" placeholder="🔍 ఐటమ్ వెతకండి..." onkeyup="renderAll()">
           <select id="categoryFilter" onchange="renderAll()">
             <option value="ALL">అన్ని కేటగిరీలు (All Categories)</option>
             <option value="Curries (కూరలు)">Curries (కూరలు)</option>
@@ -708,12 +708,12 @@
       <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label for="loginUserId">User ID</label>
-          <input type="text" id="loginUserId" autocomplete="off" placeholder="User ID or Mail ID">
+          <label for="loginUserId">4 Digit User ID</label>
+          <input type="text" id="loginUserId" name="ash_auth_u" autocomplete="off" placeholder="4 Digit User ID">
         </div>
         <div class="form-group">
           <label for="loginPin">Password</label>
-          <input type="password" id="loginPin" autocomplete="new-password" placeholder="Password">
+          <input type="password" id="loginPin" name="ash_auth_p" autocomplete="new-password" placeholder="Password">
         </div>
         <div id="loginStatusMsg" style="font-size:0.84rem; color:#dc2626; margin-bottom:10px; min-height:18px;"></div>
         <div style="display:flex; gap:10px; margin-top:8px;">
@@ -727,8 +727,9 @@
   <script>
     const WA_NUMBER = "919493331677";
 
-    // మీ User ID (4-digit PIN లేదా Mail ID) మరియు Password ఇక్కడ సెట్ చేసుకోండి:
-    const ADMIN_USER_ID = "1234";
+    // మీ 4-digit User ID, Mail ID మరియు Password ఇక్కడ సెట్ చేసుకోండి:
+    const ADMIN_4DIGIT_ID = "1234";
+    const ADMIN_MAIL_ID = "amarsivapersonal@gmail.com";
     const ADMIN_PASSWORD = "5678";
 
     const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until";
@@ -765,25 +766,43 @@
       return `${y}-${m}-${d}`;
     }
 
-    (function initInputs() {
-      const dateInput = document.getElementById("bookDate");
-      if (dateInput) {
-        dateInput.min = getTodayISTDateString();
-      }
-      const countInput = document.getElementById("bookCount");
-      if (countInput) {
-        countInput.addEventListener("input", function() {
-          this.value = this.value.replace(/[^0-9]/g, "");
-        });
-      }
-    })();
-
     window.clearBookingForm = function() {
       ["bookName", "bookItems", "bookCount", "bookDate", "bookAddress"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
     };
+
+    function resetFormsOnLoad() {
+      window.clearBookingForm();
+      const dateInput = document.getElementById("bookDate");
+      if (dateInput) {
+        dateInput.min = getTodayISTDateString();
+      }
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = "";
+      const uidInput = document.getElementById("loginUserId");
+      if (uidInput) uidInput.value = "";
+      const pinInput = document.getElementById("loginPin");
+      if (pinInput) pinInput.value = "";
+    }
+
+    (function initInputs() {
+      const countInput = document.getElementById("bookCount");
+      if (countInput) {
+        countInput.addEventListener("input", function() {
+          this.value = this.value.replace(/[^0-9]/g, "");
+        });
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        resetFormsOnLoad();
+        setTimeout(resetFormsOnLoad, 120);
+      });
+      window.addEventListener("pageshow", () => {
+        resetFormsOnLoad();
+        setTimeout(resetFormsOnLoad, 120);
+      });
+    })();
 
     const sectionTitles = {
       catering: "Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)",
@@ -875,15 +894,20 @@
         return;
       }
 
-      const uid = (document.getElementById("loginUserId").value || "").trim().toLowerCase();
-      const pin = (document.getElementById("loginPin").value || "").trim();
+      const enteredId = (document.getElementById("loginUserId").value || "").trim().toLowerCase();
+      const enteredPin = (document.getElementById("loginPin").value || "").trim();
 
-      if (!uid || !pin) {
+      if (!enteredId || !enteredPin) {
         if (statusEl) statusEl.textContent = "User ID మరియు Password ఎంటర్ చేయండి.";
         return;
       }
 
-      if (uid === ADMIN_USER_ID.trim().toLowerCase() && pin === ADMIN_PASSWORD.trim()) {
+      const validIdMatch =
+        enteredId === ADMIN_4DIGIT_ID.trim().toLowerCase() ||
+        enteredId === ADMIN_MAIL_ID.trim().toLowerCase();
+      const validPinMatch = enteredPin === ADMIN_PASSWORD.trim();
+
+      if (validIdMatch && validPinMatch) {
         setFailedAttempts(0);
         setLockoutUntil(0);
         if (statusEl) statusEl.textContent = "";
