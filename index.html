@@ -474,11 +474,11 @@
       padding: 28px 24px;
       border-radius: 16px;
       width: 100%;
-      max-width: 480px;
+      max-width: 420px;
       box-shadow: 0 14px 34px rgba(0,0,0,0.28);
     }
 
-    .modal-content h3 { font-size: 1.35rem; margin-bottom: 12px; color: #0f172a; }
+    .modal-content h3 { font-size: 1.35rem; margin-bottom: 14px; color: #0f172a; text-align: center; }
     .modal-content .btn { padding: 11px 20px; font-size: 0.98rem; }
   </style>
 </head>
@@ -495,7 +495,7 @@
     <h1>ARUDHRA SYNERGY HUB</h1>
     <div class="header-right">
       <span id="cateringMaintBadge" class="btn btn-sm btn-warning" style="display:none; cursor:default;">🔧 Maintenance ON</span>
-      <button type="button" class="btn btn-dark btn-sm" id="adminLoginBtn" onclick="window.openLoginModal()">🔐 Admin Login</button>
+      <button type="button" class="btn btn-dark btn-sm" id="adminLoginBtn" onclick="window.openLoginModal()">🔐 Login</button>
       <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn" style="display:none;" onclick="window.logoutAdmin()">🚪 Logout</button>
     </div>
   </header>
@@ -518,7 +518,7 @@
       <div class="admin-panel" id="adminPanel" style="display:none;">
         <div class="admin-top-bar">
           <div>
-            <strong style="color:#92400e;">⚙️ Site Settings (Firebase)</strong>
+            <strong style="color:#92400e;">⚙️ Site Settings</strong>
             <div style="font-size:0.82rem; color:#4b5563;">Maintenance Mode ఆన్ చేస్తే సాధారణ యూజర్లకు సైట్ నిర్వహణలో ఉందని కనిపిస్తుంది.</div>
           </div>
           <button type="button" class="btn btn-warning" id="cateringMaintToggleBtn" onclick="toggleCateringMaintenance()">
@@ -644,10 +644,11 @@
               <label for="bookAddress">అడ్రస్ *</label>
               <input type="text" id="bookAddress" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
-            <div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-whatsapp">
                 💬 WhatsApp ఆర్డర్ పంపండి
               </button>
+              <button type="button" class="btn btn-dark" onclick="clearBookingForm()">Clear</button>
             </div>
           </div>
         </form>
@@ -664,7 +665,7 @@
             <option value="Tiffins & Snacks (టిఫిన్స్)">Tiffins & Snacks (టిఫిన్స్)</option>
             <option value="Chutneys & Pickles (పచ్చళ్లు)">Chutneys & Pickles (పచ్చళ్లు)</option>
           </select>
-          <button type="button" class="btn btn-primary" id="seedBtn" style="display:none;" onclick="loadDefaultToFirebase()">📥 Load Default Items to Firebase</button>
+          <button type="button" class="btn btn-primary" id="seedBtn" style="display:none;" onclick="loadDefaultToFirebase()">📥 Load Default Items</button>
         </div>
 
         <div class="grid" id="cateringGrid"></div>
@@ -701,24 +702,22 @@
     </button>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (4-Digit User ID & 4-Digit Password) -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
-      <p style="font-size:0.92rem; color:#4b5563; margin-bottom:14px;">
-        Enter your Firebase Admin Email & Password
-      </p>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label>Admin Email</label>
-          <input type="email" id="loginEmail" autocomplete="off" placeholder="Enter admin email">
+          <label for="loginUserId">4 Digit User ID</label>
+          <input type="text" id="loginUserId" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="off" placeholder="4 Digit User ID">
         </div>
         <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="loginPassword" autocomplete="new-password" placeholder="Enter password">
+          <label for="loginPin">4 Digit Password</label>
+          <input type="password" id="loginPin" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="new-password" placeholder="4 Digit Password">
         </div>
-        <div style="display:flex; gap:10px; margin-top:16px;">
-          <button type="submit" class="btn btn-primary">Login</button>
+        <div id="loginStatusMsg" style="font-size:0.84rem; color:#dc2626; margin-bottom:10px; min-height:18px;"></div>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Login</button>
           <button type="button" class="btn btn-dark" onclick="window.closeLoginModal()">Cancel</button>
         </div>
       </form>
@@ -727,6 +726,15 @@
 
   <script>
     const WA_NUMBER = "919493331677";
+
+    // మీ 4-digit User ID మరియు 4-digit Password ఇక్కడ సెట్ చేసుకోండి:
+    const ADMIN_4DIGIT_ID = "1234";
+    const ADMIN_4DIGIT_PIN = "5678";
+
+    window.__firebaseReady = false;
+    window.__firebaseInitError = "";
+    let failedAttempts = 0;
+    let lockoutUntil = 0;
 
     function getTodayISTDateString() {
       const now = new Date();
@@ -737,7 +745,7 @@
       return `${y}-${m}-${d}`;
     }
 
-    (function initBookingDateLimits() {
+    (function initInputs() {
       const dateInput = document.getElementById("bookDate");
       if (dateInput) {
         dateInput.min = getTodayISTDateString();
@@ -748,7 +756,26 @@
           this.value = this.value.replace(/[^0-9]/g, "");
         });
       }
+      const uidInput = document.getElementById("loginUserId");
+      if (uidInput) {
+        uidInput.addEventListener("input", function() {
+          this.value = this.value.replace(/[^0-9]/g, "").slice(0, 4);
+        });
+      }
+      const pinInput = document.getElementById("loginPin");
+      if (pinInput) {
+        pinInput.addEventListener("input", function() {
+          this.value = this.value.replace(/[^0-9]/g, "").slice(0, 4);
+        });
+      }
     })();
+
+    window.clearBookingForm = function() {
+      ["bookName", "bookItems", "bookCount", "bookDate", "bookAddress"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+    };
 
     const sectionTitles = {
       catering: "Sri Lakshmi Ganapathi Meals & Catering (Ramachandrapuram)",
@@ -803,20 +830,63 @@
     window.currentAdPhotoBase64 = "";
 
     window.openLoginModal = function() {
-      const emailInput = document.getElementById("loginEmail");
-      const passInput = document.getElementById("loginPassword");
+      const uidInput = document.getElementById("loginUserId");
+      const pinInput = document.getElementById("loginPin");
+      const statusEl = document.getElementById("loginStatusMsg");
       const modal = document.getElementById("loginModal");
-      if (emailInput) emailInput.value = "";
-      if (passInput) passInput.value = "";
+      if (uidInput) uidInput.value = "";
+      if (pinInput) pinInput.value = "";
+      if (statusEl) statusEl.textContent = "";
       if (modal) modal.classList.add("open");
       setTimeout(() => {
-        if (emailInput) emailInput.focus();
+        if (uidInput) uidInput.focus();
       }, 50);
     };
 
     window.closeLoginModal = function() {
       const modal = document.getElementById("loginModal");
       if (modal) modal.classList.remove("open");
+    };
+
+    window.loginAdmin = function() {
+      const statusEl = document.getElementById("loginStatusMsg");
+      const now = Date.now();
+      if (lockoutUntil > now) {
+        const secs = Math.ceil((lockoutUntil - now) / 1000);
+        const msg = `చాలా తప్పు ప్రయత్నాలు జరిగాయి. ${secs} సెకన్ల తర్వాత ప్రయత్నించండి.`;
+        if (statusEl) statusEl.textContent = msg;
+        return;
+      }
+
+      const uid = (document.getElementById("loginUserId").value || "").trim();
+      const pin = (document.getElementById("loginPin").value || "").trim();
+
+      if (!/^\d{4}$/.test(uid) || !/^\d{4}$/.test(pin)) {
+        const msg = "4 Digit User ID మరియు 4 Digit Password ఎంటర్ చేయండి.";
+        if (statusEl) statusEl.textContent = msg;
+        return;
+      }
+
+      if (uid === ADMIN_4DIGIT_ID && pin === ADMIN_4DIGIT_PIN) {
+        failedAttempts = 0;
+        lockoutUntil = 0;
+        if (statusEl) statusEl.textContent = "";
+        window.closeLoginModal();
+        window.updateAdminUI(true);
+      } else {
+        failedAttempts += 1;
+        if (failedAttempts >= 5) {
+          lockoutUntil = Date.now() + 60000;
+          failedAttempts = 0;
+          if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 నిమిషం లాక్ చేయబడింది.";
+        } else {
+          if (statusEl) statusEl.textContent = "Invalid User ID or Password.";
+        }
+      }
+    };
+
+    window.logoutAdmin = function() {
+      window.updateAdminUI(false);
     };
 
     window.toggleCustomAdNumberInput = function() {
@@ -1122,7 +1192,6 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, push, update, remove, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyArwJMuuVg14yKV51hQ5MZyzaTD7Go-qsI",
@@ -1138,13 +1207,9 @@
     try {
       const app = initializeApp(firebaseConfig);
       const db = getDatabase(app);
-      const auth = getAuth(app);
+      window.__firebaseReady = true;
 
       runTransaction(ref(db, "stats/visits"), (current) => (current || 0) + 1).catch(() => {});
-
-      onAuthStateChanged(auth, (user) => {
-        window.updateAdminUI(!!user);
-      });
 
       onValue(ref(db, "settings/maintenanceMode"), (snap) => {
         window.isCateringMaintenance = !!snap.val();
@@ -1256,9 +1321,9 @@
           });
           await update(ref(db, "services"), srvObj);
 
-          alert("ఐటమ్స్ Firebase లో సేవ్ అయ్యాయి!");
+          alert("ఐటమ్స్ సేవ్ అయ్యాయి!");
         } catch (err) {
-          alert("Firebase లో సేవ్ అవ్వలేదు: " + err.message);
+          alert("సేవ్ అవ్వలేదు: " + err.message);
         }
       };
 
@@ -1300,7 +1365,7 @@
 
       window.removeCatering = async (id, inDb) => {
         if (!window.isAdmin) return;
-        if (!inDb) return alert("ముందుగా 'Load Default Items to Firebase' నొక్కండి.");
+        if (!inDb) return alert("ముందుగా 'Load Default Items' నొక్కండి.");
         if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
           await remove(ref(db, "catering/" + id));
         }
@@ -1318,7 +1383,7 @@
 
       window.removeService = async (id, inDb) => {
         if (!window.isAdmin) return;
-        if (!inDb) return alert("ముందుగా 'Load Default Items to Firebase' నొక్కండి.");
+        if (!inDb) return alert("ముందుగా 'Load Default Items' నొక్కండి.");
         if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
           await remove(ref(db, "services/" + id));
         }
@@ -1330,27 +1395,8 @@
         document.getElementById("itemImg").value = "";
         document.getElementById("formTitle").innerText = "➕ Add / Edit Item";
       };
-
-      window.loginAdmin = async () => {
-        const email = document.getElementById("loginEmail").value.trim();
-        const pass = document.getElementById("loginPassword").value;
-        if (!email || !pass) return alert("Please enter Email and Password.");
-        try {
-          await signInWithEmailAndPassword(auth, email, pass);
-          window.closeLoginModal();
-          window.updateAdminUI(true);
-        } catch (err) {
-          alert("Login Failed: " + err.message);
-        }
-      };
-
-      window.logoutAdmin = async () => {
-        try {
-          await signOut(auth);
-        } catch (err) {}
-        window.updateAdminUI(false);
-      };
     } catch (e) {
+      window.__firebaseInitError = e && e.message ? e.message : String(e);
       window.renderAll();
     }
   </script>
