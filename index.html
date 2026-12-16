@@ -702,18 +702,18 @@
     </button>
   </div>
 
-  <!-- Admin Login Modal (4-Digit User ID & 4-Digit Password) -->
+  <!-- Admin Login Modal -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label for="loginUserId">4 Digit User ID</label>
-          <input type="text" id="loginUserId" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="off" placeholder="4 Digit User ID">
+          <label for="loginUserId">User ID</label>
+          <input type="text" id="loginUserId" autocomplete="off" placeholder="User ID or Mail ID">
         </div>
         <div class="form-group">
-          <label for="loginPin">4 Digit Password</label>
-          <input type="password" id="loginPin" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="new-password" placeholder="4 Digit Password">
+          <label for="loginPin">Password</label>
+          <input type="password" id="loginPin" autocomplete="new-password" placeholder="Password">
         </div>
         <div id="loginStatusMsg" style="font-size:0.84rem; color:#dc2626; margin-bottom:10px; min-height:18px;"></div>
         <div style="display:flex; gap:10px; margin-top:8px;">
@@ -727,14 +727,34 @@
   <script>
     const WA_NUMBER = "919493331677";
 
-    // మీ 4-digit User ID మరియు 4-digit Password ఇక్కడ సెట్ చేసుకోండి:
-    const ADMIN_4DIGIT_ID = "1234";
-    const ADMIN_4DIGIT_PIN = "5678";
+    // మీ User ID (4-digit PIN లేదా Mail ID) మరియు Password ఇక్కడ సెట్ చేసుకోండి:
+    const ADMIN_USER_ID = "1234";
+    const ADMIN_PASSWORD = "5678";
+
+    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until";
+    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts";
+    const ONE_HOUR_MS = 60 * 60 * 1000;
 
     window.__firebaseReady = false;
     window.__firebaseInitError = "";
-    let failedAttempts = 0;
-    let lockoutUntil = 0;
+
+    function getLockoutUntil() {
+      const val = parseInt(localStorage.getItem(LOCKOUT_STORAGE_KEY) || "0", 10);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function setLockoutUntil(ts) {
+      localStorage.setItem(LOCKOUT_STORAGE_KEY, String(ts));
+    }
+
+    function getFailedAttempts() {
+      const val = parseInt(localStorage.getItem(ATTEMPTS_STORAGE_KEY) || "0", 10);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function setFailedAttempts(count) {
+      localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(count));
+    }
 
     function getTodayISTDateString() {
       const now = new Date();
@@ -754,18 +774,6 @@
       if (countInput) {
         countInput.addEventListener("input", function() {
           this.value = this.value.replace(/[^0-9]/g, "");
-        });
-      }
-      const uidInput = document.getElementById("loginUserId");
-      if (uidInput) {
-        uidInput.addEventListener("input", function() {
-          this.value = this.value.replace(/[^0-9]/g, "").slice(0, 4);
-        });
-      }
-      const pinInput = document.getElementById("loginPin");
-      if (pinInput) {
-        pinInput.addEventListener("input", function() {
-          this.value = this.value.replace(/[^0-9]/g, "").slice(0, 4);
         });
       }
     })();
@@ -836,7 +844,15 @@
       const modal = document.getElementById("loginModal");
       if (uidInput) uidInput.value = "";
       if (pinInput) pinInput.value = "";
-      if (statusEl) statusEl.textContent = "";
+      if (statusEl) {
+        const until = getLockoutUntil();
+        if (until > Date.now()) {
+          const mins = Math.ceil((until - Date.now()) / 60000);
+          statusEl.textContent = `5 సార్లు తప్పుగా ఎంటర్ చేశారు. కనీసం ${mins} నిమిషాల తర్వాత ప్రయత్నించండి.`;
+        } else {
+          statusEl.textContent = "";
+        }
+      }
       if (modal) modal.classList.add("open");
       setTimeout(() => {
         if (uidInput) uidInput.focus();
@@ -851,36 +867,37 @@
     window.loginAdmin = function() {
       const statusEl = document.getElementById("loginStatusMsg");
       const now = Date.now();
-      if (lockoutUntil > now) {
-        const secs = Math.ceil((lockoutUntil - now) / 1000);
-        const msg = `చాలా తప్పు ప్రయత్నాలు జరిగాయి. ${secs} సెకన్ల తర్వాత ప్రయత్నించండి.`;
-        if (statusEl) statusEl.textContent = msg;
+      const until = getLockoutUntil();
+
+      if (until > now) {
+        const mins = Math.ceil((until - now) / 60000);
+        if (statusEl) statusEl.textContent = `5 సార్లు తప్పుగా ఎంటర్ చేశారు. ${mins} నిమిషాల తర్వాత ప్రయత్నించండి.`;
         return;
       }
 
-      const uid = (document.getElementById("loginUserId").value || "").trim();
+      const uid = (document.getElementById("loginUserId").value || "").trim().toLowerCase();
       const pin = (document.getElementById("loginPin").value || "").trim();
 
-      if (!/^\d{4}$/.test(uid) || !/^\d{4}$/.test(pin)) {
-        const msg = "4 Digit User ID మరియు 4 Digit Password ఎంటర్ చేయండి.";
-        if (statusEl) statusEl.textContent = msg;
+      if (!uid || !pin) {
+        if (statusEl) statusEl.textContent = "User ID మరియు Password ఎంటర్ చేయండి.";
         return;
       }
 
-      if (uid === ADMIN_4DIGIT_ID && pin === ADMIN_4DIGIT_PIN) {
-        failedAttempts = 0;
-        lockoutUntil = 0;
+      if (uid === ADMIN_USER_ID.trim().toLowerCase() && pin === ADMIN_PASSWORD.trim()) {
+        setFailedAttempts(0);
+        setLockoutUntil(0);
         if (statusEl) statusEl.textContent = "";
         window.closeLoginModal();
         window.updateAdminUI(true);
       } else {
-        failedAttempts += 1;
-        if (failedAttempts >= 5) {
-          lockoutUntil = Date.now() + 60000;
-          failedAttempts = 0;
-          if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 నిమిషం లాక్ చేయబడింది.";
+        const nextAttempts = getFailedAttempts() + 1;
+        if (nextAttempts >= 5) {
+          setLockoutUntil(now + ONE_HOUR_MS);
+          setFailedAttempts(0);
+          if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 గంట (1 Hour) లాక్ చేయబడింది.";
         } else {
-          if (statusEl) statusEl.textContent = "Invalid User ID or Password.";
+          setFailedAttempts(nextAttempts);
+          if (statusEl) statusEl.textContent = `Invalid User ID or Password (${nextAttempts}/5).`;
         }
       }
     };
