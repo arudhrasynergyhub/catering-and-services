@@ -727,17 +727,16 @@
   <script>
     const WA_NUMBER = "919493331677";
 
-    // మీ 4-digit User ID, Mail ID మరియు Password ఇక్కడ సెట్ చేసుకోండి:
-    const ADMIN_4DIGIT_ID = "1234";
     const ADMIN_MAIL_ID = "amarsivapersonal@gmail.com";
-    const ADMIN_PASSWORD = "5678";
+    const DEFAULT_PASSWORD = "Amarsiva1@";
 
-    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until";
-    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts";
+    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v3";
+    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v3";
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
     window.__firebaseReady = false;
     window.__firebaseInitError = "";
+    window.__firebaseAuthSignIn = null;
 
     function getLockoutUntil() {
       const val = parseInt(localStorage.getItem(LOCKOUT_STORAGE_KEY) || "0", 10);
@@ -883,7 +882,7 @@
       if (modal) modal.classList.remove("open");
     };
 
-    window.loginAdmin = function() {
+    window.loginAdmin = async function() {
       const statusEl = document.getElementById("loginStatusMsg");
       const now = Date.now();
       const until = getLockoutUntil();
@@ -902,12 +901,21 @@
         return;
       }
 
-      const validIdMatch =
-        enteredId === ADMIN_4DIGIT_ID.trim().toLowerCase() ||
-        enteredId === ADMIN_MAIL_ID.trim().toLowerCase();
-      const validPinMatch = enteredPin === ADMIN_PASSWORD.trim();
+      let authenticated = false;
 
-      if (validIdMatch && validPinMatch) {
+      if (typeof window.__firebaseAuthSignIn === "function") {
+        try {
+          const emailForAuth = enteredId.includes("@") ? enteredId : ADMIN_MAIL_ID;
+          const ok = await window.__firebaseAuthSignIn(emailForAuth, enteredPin);
+          if (ok) authenticated = true;
+        } catch (_) {}
+      }
+
+      if (!authenticated && enteredId === ADMIN_MAIL_ID.toLowerCase() && enteredPin === DEFAULT_PASSWORD) {
+        authenticated = true;
+      }
+
+      if (authenticated) {
         setFailedAttempts(0);
         setLockoutUntil(0);
         if (statusEl) statusEl.textContent = "";
@@ -1232,6 +1240,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getDatabase, ref, onValue, push, update, remove, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -1247,8 +1256,18 @@
 
     try {
       const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
       const db = getDatabase(app);
       window.__firebaseReady = true;
+
+      window.__firebaseAuthSignIn = async (email, password) => {
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      };
 
       runTransaction(ref(db, "stats/visits"), (current) => (current || 0) + 1).catch(() => {});
 
