@@ -484,7 +484,7 @@
 </head>
 <body>
 
-  <!-- Top Scrolling Ad Banner: Opens WhatsApp with Ad Inquiry message -->
+  <!-- Top Scrolling Ad Banner -->
   <div class="ad-ticker" id="topScrollingAd" onclick="orderWhatsApp('మా కంపెనీ/సంస్థ కోసం మీ సైట్‌లో ప్రకటన ఇవ్వండి')">
     <div class="ad-track" id="adBannerText">📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి</div>
   </div>
@@ -495,8 +495,8 @@
     <h1>ARUDHRA SYNERGY HUB</h1>
     <div class="header-right">
       <span id="cateringMaintBadge" class="btn btn-sm btn-warning" style="display:none; cursor:default;">🔧 Maintenance ON</span>
-      <button type="button" class="btn btn-dark btn-sm" id="adminLoginBtn" onclick="openLoginModal()">🔐 Admin Login</button>
-      <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">🚪 Logout</button>
+      <button type="button" class="btn btn-dark btn-sm" id="adminLoginBtn" onclick="window.openLoginModal()">🔐 Admin Login</button>
+      <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn" style="display:none;" onclick="window.logoutAdmin()">🚪 Logout</button>
     </div>
   </header>
 
@@ -619,38 +619,38 @@
 
       <!-- CATERING SECTION -->
       <div id="catering" class="section active">
-        <div class="booking-box">
+        <form class="booking-box" onsubmit="event.preventDefault(); submitBookingWhatsApp();">
           <h3 class="booking-title">కేటరింగ్ ఆర్డర్ బుకింగ్</h3>
           <div class="booking-grid">
             <div class="booking-field">
-              <label for="bookName">పేరు</label>
-              <input type="text" id="bookName" placeholder="పేరు రాయండి">
+              <label for="bookName">పేరు *</label>
+              <input type="text" id="bookName" required placeholder="పేరు రాయండి">
             </div>
             <div class="booking-field">
-              <label for="bookItems">ఐటమ్స్</label>
-              <input type="text" id="bookItems" placeholder="ఐటమ్స్ రాయండి">
+              <label for="bookItems">ఐటమ్స్ *</label>
+              <input type="text" id="bookItems" required placeholder="ఐటమ్స్ రాయండి">
             </div>
             <div class="booking-field">
-              <label for="bookCount">ఎంతమందికి</label>
-              <input type="text" id="bookCount" placeholder="ఉదా: 50">
+              <label for="bookCount">ఎంతమందికి *</label>
+              <input type="text" id="bookCount" required placeholder="ఉదా: 50">
             </div>
             <div class="booking-field">
-              <label for="bookDate">తేదీ</label>
-              <input type="date" id="bookDate">
+              <label for="bookDate">తేదీ *</label>
+              <input type="date" id="bookDate" required>
             </div>
           </div>
           <div class="booking-row-2">
             <div class="booking-field">
-              <label for="bookAddress">అడ్రస్</label>
-              <input type="text" id="bookAddress" placeholder="అడ్రస్ రాయండి">
+              <label for="bookAddress">అడ్రస్ *</label>
+              <input type="text" id="bookAddress" required placeholder="అడ్రస్ రాయండి">
             </div>
             <div>
-              <button type="button" class="btn btn-whatsapp" onclick="submitBookingWhatsApp()">
+              <button type="submit" class="btn btn-whatsapp">
                 💬 WhatsApp ఆర్డర్ పంపండి
               </button>
             </div>
           </div>
-        </div>
+        </form>
 
         <div class="filter-bar">
           <input type="text" id="searchInput" placeholder="🔍 ఐటమ్ వెతకండి..." onkeyup="renderAll()">
@@ -708,7 +708,7 @@
       <p style="font-size:0.92rem; color:#4b5563; margin-bottom:14px;">
         Enter your Firebase Admin Email & Password
       </p>
-      <form onsubmit="event.preventDefault(); loginAdmin();" autocomplete="off">
+      <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
           <label>Admin Email</label>
           <input type="email" id="loginEmail" autocomplete="off" placeholder="Enter admin email">
@@ -719,7 +719,7 @@
         </div>
         <div style="display:flex; gap:10px; margin-top:16px;">
           <button type="submit" class="btn btn-primary">Login</button>
-          <button type="button" class="btn btn-dark" onclick="closeLoginModal()">Cancel</button>
+          <button type="button" class="btn btn-dark" onclick="window.closeLoginModal()">Cancel</button>
         </div>
       </form>
     </div>
@@ -780,6 +780,23 @@
     window.currentTab = "catering";
     window.currentAdPhotoBase64 = "";
 
+    window.openLoginModal = function() {
+      const emailInput = document.getElementById("loginEmail");
+      const passInput = document.getElementById("loginPassword");
+      const modal = document.getElementById("loginModal");
+      if (emailInput) emailInput.value = "";
+      if (passInput) passInput.value = "";
+      if (modal) modal.classList.add("open");
+      setTimeout(() => {
+        if (emailInput) emailInput.focus();
+      }, 50);
+    };
+
+    window.closeLoginModal = function() {
+      const modal = document.getElementById("loginModal");
+      if (modal) modal.classList.remove("open");
+    };
+
     window.toggleCustomAdNumberInput = function() {
       const sel = document.getElementById("adPositionSelect");
       const numBox = document.getElementById("customAdNumberBox");
@@ -804,13 +821,18 @@
       const date = document.getElementById("bookDate").value;
       const address = document.getElementById("bookAddress").value.trim();
 
+      if (!name || !items || !count || !date || !address) {
+        alert("దయచేసి పేరు, ఐటమ్స్, ఎంతమందికి, తేదీ మరియు అడ్రస్ — అన్ని వివరాలు నింపిన తర్వాతే WhatsApp ఆర్డర్ పంపండి.");
+        return;
+      }
+
       const msg =
         "నమస్కారం, కేటరింగ్ వివరాలు / బుకింగ్:\n" +
-        "• పేరు: " + (name || "రాయలేదు") + "\n" +
-        "• ఐటమ్స్: " + (items || "రాయలేదు") + "\n" +
-        "• ఎంతమందికి: " + (count || "రాయలేదు") + "\n" +
-        "• తేదీ: " + (date || "రాయలేదు") + "\n" +
-        "• అడ్రస్: " + (address || "రాయలేదు");
+        "• పేరు: " + name + "\n" +
+        "• ఐటమ్స్: " + items + "\n" +
+        "• ఎంతమందికి: " + count + "\n" +
+        "• తేదీ: " + date + "\n" +
+        "• అడ్రస్: " + address;
 
       window.orderWhatsApp(msg);
     };
@@ -825,17 +847,6 @@
       const headingEl = document.getElementById("sectionHeadingText");
       if (headingEl) headingEl.innerText = sectionTitles[tabId] || sectionTitles.catering;
       window.renderAll();
-    };
-
-    window.openLoginModal = function() {
-      document.getElementById("loginEmail").value = "";
-      document.getElementById("loginPassword").value = "";
-      document.getElementById("loginModal").classList.add("open");
-      setTimeout(() => document.getElementById("loginEmail").focus(), 50);
-    };
-
-    window.closeLoginModal = function() {
-      document.getElementById("loginModal").classList.remove("open");
     };
 
     window.applyMaintenanceVisibility = function() {
