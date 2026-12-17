@@ -205,7 +205,7 @@
           <div id="passChangeMsg" style="font-size:0.82rem; margin-top:6px;"></div>
         </div>
 
-        <!-- New Option: Image + Click Here Link Card -->
+        <!-- Image + Click Here Link Card -->
         <div style="background:#fefce8; border:1.5px solid #facc15; padding:14px; border-radius:12px; margin-bottom:16px;">
           <h3 style="color:#854d0e; margin-bottom:10px;">🔗 Image + "Click Here" Link Box క్రియేట్ చేయండి</h3>
           <div class="admin-form-row">
@@ -423,14 +423,14 @@
     <button type="button" class="btn btn-whatsapp" onclick="orderWhatsApp('నమస్కారం, సైట్ మెయింటెనెన్స్‌లో ఉంది—నాకు వివరాలు కావాలి.')">💬 WhatsApp</button>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (Shows User ID & Password labels only) -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label for="loginUserId">Admin Email ID</label>
-          <input type="email" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="మీ Admin Email ID ఎంటర్ చేయండి">
+          <label for="loginUserId">User ID</label>
+          <input type="text" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="User ID">
         </div>
         <div class="form-group">
           <label for="loginPin">Password</label>
@@ -448,8 +448,8 @@
   <script>
     const WA_NUMBER = "919493331677";
 
-    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v5";
-    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v5";
+    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v7";
+    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v7";
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
     window.__firebaseAuthSignIn = null;
@@ -583,7 +583,7 @@
       const enteredId = (document.getElementById("loginUserId").value || "").trim();
       const enteredPin = (document.getElementById("loginPin").value || "").trim();
       if (!enteredId || !enteredPin) {
-        if (statusEl) statusEl.textContent = "Email ID మరియు Password ఎంటర్ చేయండి.";
+        if (statusEl) statusEl.textContent = "User ID మరియు Password ఎంటర్ చేయండి.";
         return;
       }
 
@@ -607,7 +607,7 @@
           if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 గంట లాక్ చేయబడింది.";
         } else {
           setFailedAttempts(nextAttempts);
-          if (statusEl) statusEl.textContent = `సరైన Email ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
+          if (statusEl) statusEl.textContent = `సరైన User ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
         }
       }
     };
