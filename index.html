@@ -62,7 +62,6 @@
     .custom-ad-banner p { font-size: 0.88rem; color: #f8fafc; }
     .ad-tag { background: #fbbf24; color: #1e293b; font-weight: 700; font-size: 0.8rem; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 
-    /* Image + Click Here Link Box */
     .link-promo-card {
       background: #ffffff;
       border: 2px solid #f59e0b;
@@ -424,14 +423,14 @@
     <button type="button" class="btn btn-whatsapp" onclick="orderWhatsApp('నమస్కారం, సైట్ మెయింటెనెన్స్‌లో ఉంది—నాకు వివరాలు కావాలి.')">💬 WhatsApp</button>
   </div>
 
-  <!-- Admin Login Modal (Shows 4 Digit User ID & Password labels) -->
+  <!-- Admin Login Modal -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label for="loginUserId">4 Digit User ID</label>
-          <input type="text" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="4 Digit User ID">
+          <label for="loginUserId">Admin Email ID</label>
+          <input type="email" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="మీ Admin Email ID ఎంటర్ చేయండి">
         </div>
         <div class="form-group">
           <label for="loginPin">Password</label>
@@ -584,7 +583,7 @@
       const enteredId = (document.getElementById("loginUserId").value || "").trim();
       const enteredPin = (document.getElementById("loginPin").value || "").trim();
       if (!enteredId || !enteredPin) {
-        if (statusEl) statusEl.textContent = "ID మరియు Password ఎంటర్ చేయండి.";
+        if (statusEl) statusEl.textContent = "Email ID మరియు Password ఎంటర్ చేయండి.";
         return;
       }
 
@@ -608,7 +607,7 @@
           if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 గంట లాక్ చేయబడింది.";
         } else {
           setFailedAttempts(nextAttempts);
-          if (statusEl) statusEl.textContent = `సరైన ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
+          if (statusEl) statusEl.textContent = `సరైన Email ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
         }
       }
     };
