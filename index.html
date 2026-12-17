@@ -62,6 +62,43 @@
     .custom-ad-banner p { font-size: 0.88rem; color: #f8fafc; }
     .ad-tag { background: #fbbf24; color: #1e293b; font-weight: 700; font-size: 0.8rem; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 
+    /* Image + Click Here Link Box */
+    .link-promo-card {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .link-promo-card img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+    .link-promo-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .click-here-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .click-here-btn:hover { background: #b45309; }
+
     .booking-box { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 14px; padding: 18px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
     .booking-box h3.booking-title { color: #451a03; font-size: 1.2rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #fcd34d; }
     .booking-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
@@ -167,6 +204,55 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="window.changeAdminPassword()">Update Password</button>
           </div>
           <div id="passChangeMsg" style="font-size:0.82rem; margin-top:6px;"></div>
+        </div>
+
+        <!-- New Option: Image + Click Here Link Card -->
+        <div style="background:#fefce8; border:1.5px solid #facc15; padding:14px; border-radius:12px; margin-bottom:16px;">
+          <h3 style="color:#854d0e; margin-bottom:10px;">🔗 Image + "Click Here" Link Box క్రియేట్ చేయండి</h3>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label>ఏ విభాగంలో కనిపించాలి?</label>
+              <select id="promoPageSelect">
+                <option value="all">All Pages (అన్ని విభాగాలు)</option>
+                <option value="catering">Catering Menu</option>
+                <option value="loans">Loan Services</option>
+                <option value="online">Online Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>స్థానం (Position)</label>
+              <select id="promoPosSelect" onchange="togglePromoNumberInput()">
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+                <option value="number">Number (నెంబర్)</option>
+              </select>
+            </div>
+            <div class="form-group" id="promoNumberBox" style="display:none;">
+              <label>ఐటమ్ నెంబర్ (ఉదా: 2, 5)</label>
+              <input type="number" id="promoNumInput" min="1" placeholder="ఉదా: 2">
+            </div>
+            <div class="form-group">
+              <label>టైటిల్ (Optional)</label>
+              <input type="text" id="promoTitleInput" autocomplete="off" placeholder="ఉదా: మా కొత్త ఆఫర్">
+            </div>
+            <div class="form-group">
+              <label>Click Here URL (లింక్ పేస్ట్ చేయండి) *</label>
+              <input type="url" id="promoUrlInput" autocomplete="off" placeholder="https://example.com">
+            </div>
+          </div>
+          <div class="photo-upload-box">
+            <label for="promoPhotoFile" style="display:block; font-size:0.86rem; font-weight:700; color:#78350f; margin-bottom:6px;">
+              📷 ఫోటో అప్‌లోడ్ చేయండి (లేదా కింద Image URL ఇవ్వండి)
+            </label>
+            <input type="file" id="promoPhotoFile" accept="image/*" onchange="handlePromoPhotoSelect(event)" style="width:100%; font-size:0.88rem; background:#fff; padding:8px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;">
+            <input type="text" id="promoImgUrlInput" autocomplete="off" placeholder="లేదా ఫోటో లింక్ (Image URL) పేస్ట్ చేయండి" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.88rem; background:#fff;">
+            <div class="photo-preview-row" id="promoPhotoPreviewRow">
+              <img id="promoPhotoPreviewImg" src="" alt="Promo Preview">
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearPromoPhoto()">ఫోటో తీసివేయండి</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="savePromoLinkCard()">➕ Save Click Here Card</button>
+          <div class="ads-manage-list" id="adminPromoManageList"></div>
         </div>
 
         <h3 id="formTitle">➕ Add / Edit Item</h3>
@@ -338,18 +424,18 @@
     <button type="button" class="btn btn-whatsapp" onclick="orderWhatsApp('నమస్కారం, సైట్ మెయింటెనెన్స్‌లో ఉంది—నాకు వివరాలు కావాలి.')">💬 WhatsApp</button>
   </div>
 
-  <!-- Admin Login Modal (Secure Firebase Auth - No Hardcoded Email/Password) -->
+  <!-- Admin Login Modal (Shows 4 Digit User ID & Password labels) -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label for="loginUserId">Admin Email ID</label>
-          <input type="email" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="మీ Admin Email ID ఎంటర్ చేయండి">
+          <label for="loginUserId">4 Digit User ID</label>
+          <input type="text" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="4 Digit User ID">
         </div>
         <div class="form-group">
           <label for="loginPin">Password</label>
-          <input type="password" id="loginPin" name="ash_auth_p" autocomplete="new-password" required placeholder="మీ Password ఎంటర్ చేయండి">
+          <input type="password" id="loginPin" name="ash_auth_p" autocomplete="new-password" required placeholder="Password">
         </div>
         <div id="loginStatusMsg" style="font-size:0.84rem; color:#dc2626; margin-bottom:10px; min-height:18px;"></div>
         <div style="display:flex; gap:10px; margin-top:8px;">
@@ -363,8 +449,8 @@
   <script>
     const WA_NUMBER = "919493331677";
 
-    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v4";
-    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v4";
+    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v5";
+    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v5";
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
     window.__firebaseAuthSignIn = null;
@@ -459,8 +545,10 @@
     window.dbCatering = {};
     window.dbServices = {};
     window.dbCustomAds = {};
+    window.dbPromoCards = {};
     window.currentTab = "catering";
     window.currentAdPhotoBase64 = "";
+    window.currentPromoPhotoBase64 = "";
 
     window.openLoginModal = function() {
       const uidInput = document.getElementById("loginUserId");
@@ -493,10 +581,10 @@
         return;
       }
 
-      const enteredEmail = (document.getElementById("loginUserId").value || "").trim();
+      const enteredId = (document.getElementById("loginUserId").value || "").trim();
       const enteredPin = (document.getElementById("loginPin").value || "").trim();
-      if (!enteredEmail || !enteredPin) {
-        if (statusEl) statusEl.textContent = "Email ID మరియు Password ఎంటర్ చేయండి.";
+      if (!enteredId || !enteredPin) {
+        if (statusEl) statusEl.textContent = "ID మరియు Password ఎంటర్ చేయండి.";
         return;
       }
 
@@ -505,7 +593,7 @@
         return;
       }
 
-      const ok = await window.__firebaseAuthSignIn(enteredEmail, enteredPin);
+      const ok = await window.__firebaseAuthSignIn(enteredId, enteredPin);
       if (ok) {
         setFailedAttempts(0);
         setLockoutUntil(0);
@@ -520,7 +608,7 @@
           if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 గంట లాక్ చేయబడింది.";
         } else {
           setFailedAttempts(nextAttempts);
-          if (statusEl) statusEl.textContent = `సరైన Email ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
+          if (statusEl) statusEl.textContent = `సరైన ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
         }
       }
     };
@@ -549,6 +637,57 @@
         msgEl.textContent = "❌ మార్చడం కుదరలేదు: " + res.error;
       }
     };
+
+    window.togglePromoNumberInput = function() {
+      const sel = document.getElementById("promoPosSelect");
+      const box = document.getElementById("promoNumberBox");
+      if (!sel || !box) return;
+      box.style.display = sel.value === "number" ? "block" : "none";
+      if (sel.value === "number") setTimeout(() => { document.getElementById("promoNumInput")?.focus(); }, 50);
+    };
+
+    window.handlePromoPhotoSelect = function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !file.type.startsWith("image/")) return alert("దయచేసి సరైన ఫోటో ఫైల్ ఎంచుకోండి.");
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 640;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          window.currentPromoPhotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("promoPhotoPreviewImg").src = window.currentPromoPhotoBase64;
+          document.getElementById("promoPhotoPreviewRow").classList.add("visible");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearPromoPhoto = function() {
+      window.currentPromoPhotoBase64 = "";
+      document.getElementById("promoPhotoFile").value = "";
+      document.getElementById("promoImgUrlInput").value = "";
+      document.getElementById("promoPhotoPreviewImg").src = "";
+      document.getElementById("promoPhotoPreviewRow").classList.remove("visible");
+    };
+
+    function createPromoCardElement(card) {
+      const div = document.createElement("div");
+      div.className = "link-promo-card";
+      const imgSrc = card.photo || card.imgUrl || categoryImages["Curries (కూరలు)"];
+      const safeUrl = String(card.url || "#").trim();
+      div.innerHTML = `
+        <img src="${imgSrc}" alt="${card.title || "Click Here"}" onerror="this.src='${categoryImages["Curries (కూరలు)"]}'">
+        ${card.title ? `<div class="link-promo-title">${card.title}</div>` : ""}
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="click-here-btn">Click Here</a>
+      `;
+      return div;
+    }
 
     window.toggleCustomAdNumberInput = function() {
       const sel = document.getElementById("adPositionSelect");
@@ -619,6 +758,7 @@
       window.applyMaintenanceVisibility();
       window.renderAll();
       if (typeof window.renderAdminAdsList === "function") window.renderAdminAdsList();
+      if (typeof window.renderAdminPromoList === "function") window.renderAdminPromoList();
     };
 
     window.handleAdPhotoSelect = function(event) {
@@ -654,6 +794,12 @@
       return Object.entries(window.dbCustomAds || {})
         .map(([id, ad]) => ({ id, ...(ad || {}) }))
         .filter(ad => { const page = ad.page || "all"; return page === "all" || page === window.currentTab; });
+    }
+
+    function getMatchingPromoCards() {
+      return Object.entries(window.dbPromoCards || {})
+        .map(([id, card]) => ({ id, ...(card || {}) }))
+        .filter(card => { const page = card.page || "all"; return page === "all" || page === window.currentTab; });
     }
 
     function renderScrollingBanner() {
@@ -692,6 +838,11 @@
       normalAds.filter(a => String(a.position || "").toLowerCase().trim() === "bottom").forEach(ad => globalBottomAds?.appendChild(createNormalAdCard(ad)));
       const numberedAds = normalAds.map(a => ({ ...a, afterNum: parseInt(a.position, 10) })).filter(a => !isNaN(a.afterNum) && a.afterNum > 0);
 
+      const promoCards = getMatchingPromoCards();
+      promoCards.filter(p => String(p.position || "").toLowerCase().trim() === "top").forEach(p => globalTopAds?.appendChild(createPromoCardElement(p)));
+      promoCards.filter(p => String(p.position || "").toLowerCase().trim() === "bottom").forEach(p => globalBottomAds?.appendChild(createPromoCardElement(p)));
+      const numberedPromos = promoCards.map(p => ({ ...p, afterNum: parseInt(p.position, 10) })).filter(p => !isNaN(p.afterNum) && p.afterNum > 0);
+
       const catGrid = document.getElementById("cateringGrid");
       const loansGrid = document.getElementById("loansGrid");
       const onlineGrid = document.getElementById("onlineGrid");
@@ -727,6 +878,7 @@
         catGrid?.appendChild(card);
         if (window.currentTab === "catering" && catGrid) {
           numberedAds.filter(ad => ad.afterNum === index + 1).forEach(ad => catGrid.appendChild(createNormalAdCard(ad)));
+          numberedPromos.filter(p => p.afterNum === index + 1).forEach(p => catGrid.appendChild(createPromoCardElement(p)));
         }
       });
 
@@ -757,6 +909,7 @@
         targetGrid?.appendChild(card);
         if (window.currentTab === item.type && targetGrid) {
           numberedAds.filter(ad => ad.afterNum === idx + 1).forEach(ad => targetGrid.appendChild(createNormalAdCard(ad)));
+          numberedPromos.filter(p => p.afterNum === idx + 1).forEach(p => targetGrid.appendChild(createPromoCardElement(p)));
         }
       });
     };
@@ -823,6 +976,57 @@
     onValue(ref(db, "catering"), (snap) => { window.dbCatering = snap.val() || {}; window.renderAll(); });
     onValue(ref(db, "services"), (snap) => { window.dbServices = snap.val() || {}; window.renderAll(); });
     onValue(ref(db, "customAds"), (snap) => { window.dbCustomAds = snap.val() || {}; window.renderAll(); window.renderAdminAdsList(); });
+    onValue(ref(db, "promoCards"), (snap) => { window.dbPromoCards = snap.val() || {}; window.renderAll(); window.renderAdminPromoList(); });
+
+    window.savePromoLinkCard = async () => {
+      if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
+      const page = document.getElementById("promoPageSelect").value;
+      const posChoice = document.getElementById("promoPosSelect").value;
+      let position = posChoice;
+      if (posChoice === "number") {
+        const numVal = parseInt(document.getElementById("promoNumInput").value, 10);
+        if (isNaN(numVal) || numVal < 1) return alert("1 కంటే ఎక్కువ నెంబర్ ఎంటర్ చేయండి.");
+        position = String(numVal);
+      }
+      const title = document.getElementById("promoTitleInput").value.trim();
+      const url = document.getElementById("promoUrlInput").value.trim();
+      const imgUrl = document.getElementById("promoImgUrlInput").value.trim();
+      if (!url) return alert("Click Here కోసం URL ఎంటర్ చేయండి.");
+
+      await push(ref(db, "promoCards"), {
+        page,
+        position,
+        title,
+        url,
+        photo: window.currentPromoPhotoBase64 || "",
+        imgUrl
+      });
+
+      document.getElementById("promoTitleInput").value = "";
+      document.getElementById("promoUrlInput").value = "";
+      document.getElementById("promoNumInput").value = "";
+      document.getElementById("promoPosSelect").value = "top";
+      window.togglePromoNumberInput();
+      window.clearPromoPhoto();
+      alert("Click Here Card సేవ్ అయింది!");
+    };
+
+    window.renderAdminPromoList = () => {
+      const box = document.getElementById("adminPromoManageList");
+      if (!box) return;
+      box.innerHTML = "";
+      Object.entries(window.dbPromoCards || {}).forEach(([id, card]) => {
+        const row = document.createElement("div");
+        row.className = "ad-manage-item";
+        row.innerHTML = `<span><strong>[${card.page || "all"} / ${card.position || "top"}]</strong> ${card.title || "Click Here"} → ${card.url}</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deletePromoCard('${id}')">🗑️ Delete</button>`;
+        box.appendChild(row);
+      });
+    };
+
+    window.deletePromoCard = async (id) => {
+      if (window.isAdmin && confirm("ఈ Click Here Card డిలీట్ చేయాలా?")) await remove(ref(db, "promoCards/" + id));
+    };
 
     window.saveCustomAd = async () => {
       if (!window.isAdmin) return;
