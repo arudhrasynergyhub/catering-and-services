@@ -15,73 +15,17 @@
       --text-muted: #6b7280;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Noto Sans Telugu', sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .ad-ticker { background: linear-gradient(90deg, #b91c1c, #d97706, #b91c1c); color: #fff; padding: 10px 0; overflow: hidden; cursor: pointer; position: sticky; top: 0; z-index: 1000; }
+    .ad-track { display: inline-block; white-space: nowrap; animation: scrollText 20s linear infinite; font-weight: 700; font-size: 0.98rem; }
+    @keyframes scrollText { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
-    .ad-ticker {
-      background: linear-gradient(90deg, #b91c1c, #d97706, #b91c1c);
-      color: #fff;
-      padding: 10px 0;
-      overflow: hidden;
-      cursor: pointer;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .ad-track {
-      display: inline-block;
-      white-space: nowrap;
-      animation: scrollText 20s linear infinite;
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    @keyframes scrollText {
-      0% { transform: translateX(100vw); }
-      100% { transform: translateX(-100%); }
-    }
-
-    header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #fff;
-      padding: 20px 24px;
-      border-bottom: 4px solid var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; padding: 20px 24px; border-bottom: 4px solid var(--primary); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .header-spacer { width: 110px; }
-
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: #fbbf24;
-      text-align: center;
-      flex: 1;
-    }
-
-    .header-right {
-      display: flex;
-      justify-content: flex-end;
-      min-width: 110px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    header h1 { font-size: 2.2rem; font-weight: 800; color: #fbbf24; text-align: center; flex: 1; }
+    .header-right { display: flex; justify-content: flex-end; min-width: 110px; gap: 8px; flex-wrap: wrap; }
 
     @media (max-width: 700px) {
       header { flex-direction: column; padding: 16px 14px; }
@@ -90,19 +34,7 @@
       .header-right { width: 100%; justify-content: flex-end; }
     }
 
-    .btn {
-      padding: 9px 15px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-
+    .btn { padding: 9px 15px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 6px; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
@@ -113,371 +45,72 @@
     .btn-warning { background: #f59e0b; color: #111827; }
     .btn-success { background: #059669; color: #fff; }
 
-    .nav-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 16px;
-      flex-wrap: wrap;
-      background: rgba(255,255,255,0.9);
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .tab-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 2px solid var(--primary);
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .nav-tabs { display: flex; justify-content: center; gap: 10px; padding: 14px 16px; flex-wrap: wrap; background: rgba(255,255,255,0.9); border-bottom: 1px solid #e5e7eb; }
+    .tab-btn { padding: 9px 18px; border-radius: 999px; border: 2px solid var(--primary); background: #fff; color: var(--primary-dark); font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-      flex: 1;
-    }
-
-    .section-banner {
-      background: #fff;
-      border-left: 6px solid var(--primary);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-    }
-
-    .section-banner h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
+    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 18px 16px 40px; flex: 1; }
+    .section-banner { background: #fff; border-left: 6px solid var(--primary); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+    .section-banner h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
     .section { display: none; }
     .section.active { display: block; }
 
-    .custom-ad-banner {
-      grid-column: 1 / -1;
-      background: linear-gradient(120deg, #1e293b, #92400e);
-      color: #fff;
-      border-radius: 14px;
-      padding: 15px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.14);
-      border-left: 6px solid #fbbf24;
-      flex-wrap: wrap;
-    }
-
-    .custom-ad-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 220px;
-      flex-wrap: wrap;
-    }
-
-    .custom-ad-photo {
-      width: 110px;
-      height: 76px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid #fbbf24;
-      flex-shrink: 0;
-    }
-
+    .custom-ad-banner { grid-column: 1 / -1; background: linear-gradient(120deg, #1e293b, #92400e); color: #fff; border-radius: 14px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; box-shadow: 0 5px 14px rgba(0,0,0,0.14); border-left: 6px solid #fbbf24; flex-wrap: wrap; }
+    .custom-ad-banner-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; flex-wrap: wrap; }
+    .custom-ad-photo { width: 110px; height: 76px; object-fit: cover; border-radius: 10px; border: 2px solid #fbbf24; flex-shrink: 0; }
     .custom-ad-banner h3 { font-size: 1.08rem; color: #fde68a; margin-bottom: 3px; }
     .custom-ad-banner p { font-size: 0.88rem; color: #f8fafc; }
+    .ad-tag { background: #fbbf24; color: #1e293b; font-weight: 700; font-size: 0.8rem; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 
-    .ad-tag {
-      background: #fbbf24;
-      color: #1e293b;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 6px 13px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .booking-box { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 14px; padding: 18px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+    .booking-box h3.booking-title { color: #451a03; font-size: 1.2rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #fcd34d; }
+    .booking-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+    .booking-row-2 { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+    @media (max-width: 820px) { .booking-grid, .booking-row-2 { grid-template-columns: 1fr; } }
+    .booking-field label { display: block; font-size: 0.86rem; font-weight: 700; color: #292524; margin-bottom: 5px; }
+    .booking-field input { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #f59e0b; background: #fff; font-size: 0.92rem; color: #111827; }
 
-    .booking-box {
-      background: #fffbeb;
-      border: 2px solid #f59e0b;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
-    }
-
-    .booking-box h3.booking-title {
-      color: #451a03;
-      font-size: 1.2rem;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #fcd34d;
-    }
-
-    .booking-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .booking-row-2 {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    @media (max-width: 820px) {
-      .booking-grid, .booking-row-2 { grid-template-columns: 1fr; }
-    }
-
-    .booking-field label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #292524;
-      margin-bottom: 5px;
-    }
-
-    .booking-field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1.5px solid #f59e0b;
-      background: #fff;
-      font-size: 0.92rem;
-      color: #111827;
-    }
-
-    .admin-panel {
-      background: #fff;
-      border: 2px solid var(--primary);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
-    }
-
+    .admin-panel { background: #fff; border: 2px solid var(--primary); border-radius: 14px; padding: 18px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
     .admin-panel h3 { color: var(--primary-dark); margin-bottom: 12px; }
-
-    .admin-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
-    .admin-divider {
-      margin: 18px 0 14px;
-      padding-top: 16px;
-      border-top: 2px dashed #e5e7eb;
-    }
-
-    .admin-form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .admin-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fffbeb; border: 1px solid #fcd34d; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; }
+    .admin-divider { margin: 18px 0 14px; padding-top: 16px; border-top: 2px dashed #e5e7eb; }
+    .admin-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
 
     .form-group { margin-bottom: 12px; }
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #1f2937;
-    }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; color: #1f2937; }
+    .form-group input, .form-group select { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 0.95rem; background: #fff; }
 
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-
-    .photo-upload-box {
-      background: #fffbeb;
-      border: 1.5px dashed #f59e0b;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .photo-preview-row {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
+    .photo-upload-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .photo-preview-row { display: none; align-items: center; gap: 12px; margin-top: 10px; }
     .photo-preview-row.visible { display: flex; }
+    .photo-preview-row img { width: 84px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #d97706; }
 
-    .photo-preview-row img {
-      width: 84px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #d97706;
-    }
+    .ads-manage-list { margin-top: 10px; display: grid; gap: 8px; }
+    .ad-manage-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.86rem; flex-wrap: wrap; }
 
-    .ads-manage-list {
-      margin-top: 10px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .ad-manage-item {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .filter-bar input, .filter-bar select {
-      padding: 10px 13px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.92rem;
-      background: #fff;
-    }
-
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
+    .filter-bar input, .filter-bar select { padding: 10px 13px; border-radius: 9px; border: 1px solid #cbd5e1; font-size: 0.92rem; background: #fff; }
     .filter-bar input { flex: 1; min-width: 220px; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      border: 1px solid #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card img {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      background: #f3f4f6;
-    }
-
-    .card-body {
-      padding: 13px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      width: fit-content;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #f1f5f9; display: flex; flex-direction: column; justify-content: space-between; }
+    .card img { width: 100%; height: 155px; object-fit: cover; background: #f3f4f6; }
+    .card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; width: fit-content; }
     .card h3 { font-size: 1rem; margin-bottom: 6px; color: #111827; }
     .card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
     .card-footer { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 
-    footer {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 18px 16px;
-      text-align: center;
-      border-top: 3px solid var(--primary);
-    }
+    footer { background: #0f172a; color: #f8fafc; padding: 18px 16px; text-align: center; border-top: 3px solid var(--primary); }
+    footer .footer-main { font-size: 0.95rem; font-weight: 700; color: #fbbf24; }
 
-    footer .footer-main {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fbbf24;
-    }
-
-    .maintenance-box {
-      display: none;
-      max-width: 640px;
-      margin: 40px auto;
-      background: #fff;
-      border: 2px solid #f59e0b;
-      border-radius: 16px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-    }
-
+    .maintenance-box { display: none; max-width: 640px; margin: 40px auto; background: #fff; border: 2px solid #f59e0b; border-radius: 16px; padding: 32px 24px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
     .maintenance-box h2 { font-size: 1.5rem; color: #92400e; margin-bottom: 10px; }
     .maintenance-box p { font-size: 0.98rem; color: #374151; line-height: 1.6; margin-bottom: 16px; }
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
-
-    .modal-content {
-      background: #fff;
-      padding: 28px 24px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
-    }
-
+    .modal-content { background: #fff; padding: 28px 24px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 14px 34px rgba(0,0,0,0.28); }
     .modal-content h3 { font-size: 1.35rem; margin-bottom: 14px; color: #0f172a; text-align: center; }
     .modal-content .btn { padding: 11px 20px; font-size: 0.98rem; }
   </style>
@@ -524,6 +157,16 @@
           <button type="button" class="btn btn-warning" id="cateringMaintToggleBtn" onclick="toggleCateringMaintenance()">
             🔧 Maintenance Mode: OFF
           </button>
+        </div>
+
+        <!-- Change Password Section -->
+        <div style="background:#f0f9ff; border:1px solid #bae6fd; padding:12px 14px; border-radius:10px; margin-bottom:16px;">
+          <strong style="color:#0369a1; display:block; margin-bottom:8px;">🔑 Admin Password మార్చుకోండి (Change Password)</strong>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="password" id="newAdminPassword" autocomplete="new-password" placeholder="కొత్త Password (కనీసం 6 అక్షరాలు)" style="flex:1; min-width:200px; padding:9px 12px; border:1.5px solid #93c5fd; border-radius:8px; font-size:0.9rem;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.changeAdminPassword()">Update Password</button>
+          </div>
+          <div id="passChangeMsg" style="font-size:0.82rem; margin-top:6px;"></div>
         </div>
 
         <h3 id="formTitle">➕ Add / Edit Item</h3>
@@ -645,9 +288,7 @@
               <input type="text" id="bookAddress" name="ash_field_5" autocomplete="off" required minlength="4" placeholder="కనీసం 4 అక్షరాలు రాయండి">
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="submit" class="btn btn-whatsapp">
-                💬 WhatsApp ఆర్డర్ పంపండి
-              </button>
+              <button type="submit" class="btn btn-whatsapp">💬 WhatsApp ఆర్డర్ పంపండి</button>
               <button type="button" class="btn btn-dark" onclick="clearBookingForm()">Clear</button>
             </div>
           </div>
@@ -693,27 +334,22 @@
   <!-- Maintenance Screen for Visitors -->
   <div class="maintenance-box" id="cateringMaintenanceScreen">
     <h2>🔧 సైట్ తాత్కాలికంగా నిర్వహణలో ఉంది (Under Maintenance)</h2>
-    <p>
-      అప్‌డేట్ లేదా మెయింటెనెన్స్ కారణంగా ARUDHRA SYNERGY HUB వెబ్‌సైట్ కొద్దిసేపు నిర్వహణలో ఉంది.
-      త్వరలోనే తిరిగి అందుబాటులోకి వస్తుంది. అత్యవసర బుకింగ్/వివరాల కోసం WhatsApp చేయండి.
-    </p>
-    <button type="button" class="btn btn-whatsapp" onclick="orderWhatsApp('నమస్కారం, సైట్ మెయింటెనెన్స్‌లో ఉంది—నాకు వివరాలు కావాలి.')">
-      💬 WhatsApp
-    </button>
+    <p>అప్‌డేట్ లేదా మెయింటెనెన్స్ కారణంగా ARUDHRA SYNERGY HUB వెబ్‌సైట్ కొద్దిసేపు నిర్వహణలో ఉంది. త్వరలోనే తిరిగి అందుబాటులోకి వస్తుంది. అత్యవసర బుకింగ్/వివరాల కోసం WhatsApp చేయండి.</p>
+    <button type="button" class="btn btn-whatsapp" onclick="orderWhatsApp('నమస్కారం, సైట్ మెయింటెనెన్స్‌లో ఉంది—నాకు వివరాలు కావాలి.')">💬 WhatsApp</button>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (Secure Firebase Auth - No Hardcoded Email/Password) -->
   <div class="modal" id="loginModal">
     <div class="modal-content">
       <h3>🔐 Admin Login</h3>
       <form onsubmit="event.preventDefault(); window.loginAdmin();" autocomplete="off">
         <div class="form-group">
-          <label for="loginUserId">4 Digit User ID</label>
-          <input type="text" id="loginUserId" name="ash_auth_u" autocomplete="off" placeholder="4 Digit User ID">
+          <label for="loginUserId">Admin Email ID</label>
+          <input type="email" id="loginUserId" name="ash_auth_u" autocomplete="off" required placeholder="మీ Admin Email ID ఎంటర్ చేయండి">
         </div>
         <div class="form-group">
           <label for="loginPin">Password</label>
-          <input type="password" id="loginPin" name="ash_auth_p" autocomplete="new-password" placeholder="Password">
+          <input type="password" id="loginPin" name="ash_auth_p" autocomplete="new-password" required placeholder="మీ Password ఎంటర్ చేయండి">
         </div>
         <div id="loginStatusMsg" style="font-size:0.84rem; color:#dc2626; margin-bottom:10px; min-height:18px;"></div>
         <div style="display:flex; gap:10px; margin-top:8px;">
@@ -727,42 +363,29 @@
   <script>
     const WA_NUMBER = "919493331677";
 
-    const ADMIN_MAIL_ID = "amarsivapersonal@gmail.com";
-    const DEFAULT_PASSWORD = "Amarsiva1@";
-
-    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v3";
-    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v3";
+    const LOCKOUT_STORAGE_KEY = "arudhra_admin_lockout_until_v4";
+    const ATTEMPTS_STORAGE_KEY = "arudhra_admin_failed_attempts_v4";
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
-    window.__firebaseReady = false;
-    window.__firebaseInitError = "";
     window.__firebaseAuthSignIn = null;
+    window.__firebaseAuthSignOut = null;
+    window.__firebaseUpdatePassword = null;
 
     function getLockoutUntil() {
       const val = parseInt(localStorage.getItem(LOCKOUT_STORAGE_KEY) || "0", 10);
       return isNaN(val) ? 0 : val;
     }
-
-    function setLockoutUntil(ts) {
-      localStorage.setItem(LOCKOUT_STORAGE_KEY, String(ts));
-    }
-
+    function setLockoutUntil(ts) { localStorage.setItem(LOCKOUT_STORAGE_KEY, String(ts)); }
     function getFailedAttempts() {
       const val = parseInt(localStorage.getItem(ATTEMPTS_STORAGE_KEY) || "0", 10);
       return isNaN(val) ? 0 : val;
     }
-
-    function setFailedAttempts(count) {
-      localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(count));
-    }
+    function setFailedAttempts(count) { localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(count)); }
 
     function getTodayISTDateString() {
       const now = new Date();
       const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-      const y = ist.getFullYear();
-      const m = String(ist.getMonth() + 1).padStart(2, "0");
-      const d = String(ist.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+      return `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, "0")}-${String(ist.getDate()).padStart(2, "0")}`;
     }
 
     window.clearBookingForm = function() {
@@ -775,32 +398,16 @@
     function resetFormsOnLoad() {
       window.clearBookingForm();
       const dateInput = document.getElementById("bookDate");
-      if (dateInput) {
-        dateInput.min = getTodayISTDateString();
-      }
+      if (dateInput) dateInput.min = getTodayISTDateString();
       const searchInput = document.getElementById("searchInput");
       if (searchInput) searchInput.value = "";
-      const uidInput = document.getElementById("loginUserId");
-      if (uidInput) uidInput.value = "";
-      const pinInput = document.getElementById("loginPin");
-      if (pinInput) pinInput.value = "";
     }
 
     (function initInputs() {
       const countInput = document.getElementById("bookCount");
-      if (countInput) {
-        countInput.addEventListener("input", function() {
-          this.value = this.value.replace(/[^0-9]/g, "");
-        });
-      }
-      document.addEventListener("DOMContentLoaded", () => {
-        resetFormsOnLoad();
-        setTimeout(resetFormsOnLoad, 120);
-      });
-      window.addEventListener("pageshow", () => {
-        resetFormsOnLoad();
-        setTimeout(resetFormsOnLoad, 120);
-      });
+      if (countInput) countInput.addEventListener("input", function() { this.value = this.value.replace(/[^0-9]/g, ""); });
+      document.addEventListener("DOMContentLoaded", () => { resetFormsOnLoad(); setTimeout(resetFormsOnLoad, 120); });
+      window.addEventListener("pageshow", () => { resetFormsOnLoad(); setTimeout(resetFormsOnLoad, 120); });
     })();
 
     const sectionTitles = {
@@ -859,7 +466,6 @@
       const uidInput = document.getElementById("loginUserId");
       const pinInput = document.getElementById("loginPin");
       const statusEl = document.getElementById("loginStatusMsg");
-      const modal = document.getElementById("loginModal");
       if (uidInput) uidInput.value = "";
       if (pinInput) pinInput.value = "";
       if (statusEl) {
@@ -867,55 +473,40 @@
         if (until > Date.now()) {
           const mins = Math.ceil((until - Date.now()) / 60000);
           statusEl.textContent = `5 సార్లు తప్పుగా ఎంటర్ చేశారు. కనీసం ${mins} నిమిషాల తర్వాత ప్రయత్నించండి.`;
-        } else {
-          statusEl.textContent = "";
-        }
+        } else statusEl.textContent = "";
       }
-      if (modal) modal.classList.add("open");
-      setTimeout(() => {
-        if (uidInput) uidInput.focus();
-      }, 50);
+      document.getElementById("loginModal").classList.add("open");
+      setTimeout(() => { if (uidInput) uidInput.focus(); }, 50);
     };
 
     window.closeLoginModal = function() {
-      const modal = document.getElementById("loginModal");
-      if (modal) modal.classList.remove("open");
+      document.getElementById("loginModal").classList.remove("open");
     };
 
     window.loginAdmin = async function() {
       const statusEl = document.getElementById("loginStatusMsg");
       const now = Date.now();
       const until = getLockoutUntil();
-
       if (until > now) {
         const mins = Math.ceil((until - now) / 60000);
         if (statusEl) statusEl.textContent = `5 సార్లు తప్పుగా ఎంటర్ చేశారు. ${mins} నిమిషాల తర్వాత ప్రయత్నించండి.`;
         return;
       }
 
-      const enteredId = (document.getElementById("loginUserId").value || "").trim().toLowerCase();
+      const enteredEmail = (document.getElementById("loginUserId").value || "").trim();
       const enteredPin = (document.getElementById("loginPin").value || "").trim();
-
-      if (!enteredId || !enteredPin) {
-        if (statusEl) statusEl.textContent = "User ID మరియు Password ఎంటర్ చేయండి.";
+      if (!enteredEmail || !enteredPin) {
+        if (statusEl) statusEl.textContent = "Email ID మరియు Password ఎంటర్ చేయండి.";
         return;
       }
 
-      let authenticated = false;
-
-      if (typeof window.__firebaseAuthSignIn === "function") {
-        try {
-          const emailForAuth = enteredId.includes("@") ? enteredId : ADMIN_MAIL_ID;
-          const ok = await window.__firebaseAuthSignIn(emailForAuth, enteredPin);
-          if (ok) authenticated = true;
-        } catch (_) {}
+      if (typeof window.__firebaseAuthSignIn !== "function") {
+        if (statusEl) statusEl.textContent = "Firebase కనెక్ట్ అవుతోంది, కాసేపు ఆగి మళ్లీ ప్రయత్నించండి.";
+        return;
       }
 
-      if (!authenticated && enteredId === ADMIN_MAIL_ID.toLowerCase() && enteredPin === DEFAULT_PASSWORD) {
-        authenticated = true;
-      }
-
-      if (authenticated) {
+      const ok = await window.__firebaseAuthSignIn(enteredEmail, enteredPin);
+      if (ok) {
         setFailedAttempts(0);
         setLockoutUntil(0);
         if (statusEl) statusEl.textContent = "";
@@ -926,16 +517,37 @@
         if (nextAttempts >= 5) {
           setLockoutUntil(now + ONE_HOUR_MS);
           setFailedAttempts(0);
-          if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 గంట (1 Hour) లాక్ చేయబడింది.";
+          if (statusEl) statusEl.textContent = "5 సార్లు తప్పుగా ఎంటర్ చేశారు. 1 గంట లాక్ చేయబడింది.";
         } else {
           setFailedAttempts(nextAttempts);
-          if (statusEl) statusEl.textContent = `Invalid User ID or Password (${nextAttempts}/5).`;
+          if (statusEl) statusEl.textContent = `సరైన Email ID లేదా Password ఎంటర్ చేయండి (${nextAttempts}/5).`;
         }
       }
     };
 
-    window.logoutAdmin = function() {
+    window.logoutAdmin = async function() {
+      if (typeof window.__firebaseAuthSignOut === "function") await window.__firebaseAuthSignOut();
       window.updateAdminUI(false);
+    };
+
+    window.changeAdminPassword = async function() {
+      const msgEl = document.getElementById("passChangeMsg");
+      const newPass = (document.getElementById("newAdminPassword").value || "").trim();
+      if (newPass.length < 6) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "కొత్త Password కనీసం 6 అక్షరాలు ఉండాలి.";
+        return;
+      }
+      if (typeof window.__firebaseUpdatePassword !== "function") return;
+      const res = await window.__firebaseUpdatePassword(newPass);
+      if (res.ok) {
+        document.getElementById("newAdminPassword").value = "";
+        msgEl.style.color = "#059669";
+        msgEl.textContent = "✅ Password విజయవంతంగా మార్చబడింది!";
+      } else {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "❌ మార్చడం కుదరలేదు: " + res.error;
+      }
     };
 
     window.toggleCustomAdNumberInput = function() {
@@ -943,12 +555,7 @@
       const numBox = document.getElementById("customAdNumberBox");
       if (!sel || !numBox) return;
       numBox.style.display = sel.value === "number" ? "block" : "none";
-      if (sel.value === "number") {
-        setTimeout(() => {
-          const inp = document.getElementById("adCustomNumberInput");
-          if (inp) inp.focus();
-        }, 50);
-      }
+      if (sel.value === "number") setTimeout(() => { document.getElementById("adCustomNumberInput")?.focus(); }, 50);
     };
 
     window.orderWhatsApp = function(msg) {
@@ -964,45 +571,13 @@
       const address = document.getElementById("bookAddress").value.trim();
       const todayStr = getTodayISTDateString();
 
-      if (name.length < 4) {
-        alert("దయచేసి పేరు కనీసం 4 అక్షరాలు రాయండి.");
-        document.getElementById("bookName").focus();
-        return;
-      }
-      if (items.length < 4) {
-        alert("దయచేసి ఐటమ్స్ కనీసం 4 అక్షరాలు రాయండి.");
-        document.getElementById("bookItems").focus();
-        return;
-      }
-      if (!/^\d+$/.test(countRaw) || isNaN(countNum) || countNum < 10) {
-        alert("ఎంతమందికి అనే చోట కేవలం నంబర్లు మరియు కనీసం 10 లేదా అంతకంటే ఎక్కువ రాయండి.");
-        document.getElementById("bookCount").focus();
-        return;
-      }
-      if (!date) {
-        alert("దయచేసి తేదీ ఎంచుకోండి.");
-        document.getElementById("bookDate").focus();
-        return;
-      }
-      if (date < todayStr) {
-        alert("గత తేదీలు (Old dates) అనుమతించబడవు. నేటి తేదీ లేదా భవిష్యత్తు తేదీ ఎంచుకోండి.");
-        document.getElementById("bookDate").focus();
-        return;
-      }
-      if (address.length < 4) {
-        alert("దయచేసి అడ్రస్ కనీసం 4 అక్షరాలు రాయండి.");
-        document.getElementById("bookAddress").focus();
-        return;
-      }
+      if (name.length < 4) return alert("దయచేసి పేరు కనీసం 4 అక్షరాలు రాయండి.");
+      if (items.length < 4) return alert("దయచేసి ఐటమ్స్ కనీసం 4 అక్షరాలు రాయండి.");
+      if (!/^\d+$/.test(countRaw) || isNaN(countNum) || countNum < 10) return alert("ఎంతమందికి అనే చోట కనీసం 10 లేదా అంతకంటే ఎక్కువ రాయండి.");
+      if (!date || date < todayStr) return alert("నేటి తేదీ లేదా భవిష్యత్తు తేదీ ఎంచుకోండి.");
+      if (address.length < 4) return alert("దయచేసి అడ్రస్ కనీసం 4 అక్షరాలు రాయండి.");
 
-      const msg =
-        "నమస్కారం, కేటరింగ్ వివరాలు / బుకింగ్:\n" +
-        "• పేరు: " + name + "\n" +
-        "• ఐటమ్స్: " + items + "\n" +
-        "• ఎంతమందికి: " + countNum + "\n" +
-        "• తేదీ: " + date + "\n" +
-        "• అడ్రస్: " + address;
-
+      const msg = "నమస్కారం, కేటరింగ్ వివరాలు / బుకింగ్:\n• పేరు: " + name + "\n• ఐటమ్స్: " + items + "\n• ఎంతమందికి: " + countNum + "\n• తేదీ: " + date + "\n• అడ్రస్: " + address;
       window.orderWhatsApp(msg);
     };
 
@@ -1010,11 +585,9 @@
       window.currentTab = tabId;
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      const targetSec = document.getElementById(tabId);
-      if (targetSec) targetSec.classList.add("active");
+      document.getElementById(tabId)?.classList.add("active");
       if (btn) btn.classList.add("active");
-      const headingEl = document.getElementById("sectionHeadingText");
-      if (headingEl) headingEl.innerText = sectionTitles[tabId] || sectionTitles.catering;
+      document.getElementById("sectionHeadingText").innerText = sectionTitles[tabId] || sectionTitles.catering;
       window.renderAll();
     };
 
@@ -1023,21 +596,17 @@
       const maintBadge = document.getElementById("cateringMaintBadge");
       const publicContent = document.getElementById("publicSiteContent");
       const maintScreen = document.getElementById("cateringMaintenanceScreen");
-
       if (maintBtn) {
         maintBtn.textContent = window.isCateringMaintenance ? "🔧 Maintenance Mode: ON" : "🔧 Maintenance Mode: OFF";
         maintBtn.className = window.isCateringMaintenance ? "btn btn-success" : "btn btn-warning";
       }
-      if (maintBadge) {
-        maintBadge.style.display = window.isCateringMaintenance ? "inline-flex" : "none";
-      }
-
+      if (maintBadge) maintBadge.style.display = window.isCateringMaintenance ? "inline-flex" : "none";
       if (window.isCateringMaintenance && !window.isAdmin) {
-        if (publicContent) publicContent.style.display = "none";
-        if (maintScreen) maintScreen.style.display = "block";
+        publicContent.style.display = "none";
+        maintScreen.style.display = "block";
       } else {
-        if (publicContent) publicContent.style.display = "block";
-        if (maintScreen) maintScreen.style.display = "none";
+        publicContent.style.display = "block";
+        maintScreen.style.display = "none";
       }
     };
 
@@ -1054,12 +623,7 @@
 
     window.handleAdPhotoSelect = function(event) {
       const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        alert("దయచేసి సరైన ఫోటో ఫైల్ ఎంచుకోండి.");
-        event.target.value = "";
-        return;
-      }
+      if (!file || !file.type.startsWith("image/")) return alert("దయచేసి సరైన ఫోటో ఫైల్ ఎంచుకోండి.");
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
@@ -1069,8 +633,7 @@
           const scale = img.width > maxW ? (maxW / img.width) : 1;
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           window.currentAdPhotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
           document.getElementById("adPhotoPreviewImg").src = window.currentAdPhotoBase64;
           document.getElementById("adPhotoPreviewRow").classList.add("visible");
@@ -1090,21 +653,16 @@
     function getMatchingAds() {
       return Object.entries(window.dbCustomAds || {})
         .map(([id, ad]) => ({ id, ...(ad || {}) }))
-        .filter(ad => {
-          const page = ad.page || "all";
-          return page === "all" || page === window.currentTab;
-        });
+        .filter(ad => { const page = ad.page || "all"; return page === "all" || page === window.currentTab; });
     }
 
     function renderScrollingBanner() {
       const scrollingList = getMatchingAds().filter(ad => ad.adType === "scrolling");
       const trackEl = document.getElementById("adBannerText");
       if (!trackEl) return;
-      if (scrollingList.length > 0) {
-        trackEl.innerText = scrollingList.map(a => "📢 " + a.title).join("   •   ");
-      } else {
-        trackEl.innerText = "📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి";
-      }
+      trackEl.innerText = scrollingList.length > 0
+        ? scrollingList.map(a => "📢 " + a.title).join("   •   ")
+        : "📢 వ్యాపార ప్రకటనల కోసం ఇక్కడ క్లిక్ చేయండి";
     }
 
     function createNormalAdCard(ad) {
@@ -1115,10 +673,7 @@
       div.innerHTML = `
         <div class="custom-ad-banner-left">
           ${photoHtml}
-          <div>
-            <h3>📢 ${ad.title}</h3>
-            <p>వివరాల కోసం ఇక్కడ క్లిక్ చేయండి</p>
-          </div>
+          <div><h3>📢 ${ad.title}</h3><p>వివరాల కోసం ఇక్కడ క్లిక్ చేయండి</p></div>
         </div>
         <span class="ad-tag">💬 WhatsApp</span>
       `;
@@ -1127,21 +682,15 @@
 
     window.renderAll = function() {
       renderScrollingBanner();
-
       const globalTopAds = document.getElementById("globalTopAds");
       const globalBottomAds = document.getElementById("globalBottomAds");
       if (globalTopAds) globalTopAds.innerHTML = "";
       if (globalBottomAds) globalBottomAds.innerHTML = "";
 
       const normalAds = getMatchingAds().filter(ad => ad.adType !== "scrolling");
-      const topAds = normalAds.filter(a => String(a.position || "").toLowerCase().trim() === "top");
-      const bottomAds = normalAds.filter(a => String(a.position || "").toLowerCase().trim() === "bottom");
-      const numberedAds = normalAds
-        .map(a => ({ ...a, afterNum: parseInt(a.position, 10) }))
-        .filter(a => !isNaN(a.afterNum) && a.afterNum > 0);
-
-      if (globalTopAds) topAds.forEach(ad => globalTopAds.appendChild(createNormalAdCard(ad)));
-      if (globalBottomAds) bottomAds.forEach(ad => globalBottomAds.appendChild(createNormalAdCard(ad)));
+      normalAds.filter(a => String(a.position || "").toLowerCase().trim() === "top").forEach(ad => globalTopAds?.appendChild(createNormalAdCard(ad)));
+      normalAds.filter(a => String(a.position || "").toLowerCase().trim() === "bottom").forEach(ad => globalBottomAds?.appendChild(createNormalAdCard(ad)));
+      const numberedAds = normalAds.map(a => ({ ...a, afterNum: parseInt(a.position, 10) })).filter(a => !isNaN(a.afterNum) && a.afterNum > 0);
 
       const catGrid = document.getElementById("cateringGrid");
       const loansGrid = document.getElementById("loansGrid");
@@ -1163,36 +712,21 @@
         if (!item || !item.name) return;
         if (catFilter !== "ALL" && item.category !== catFilter) return;
         if (search && !String(item.name).toLowerCase().includes(search)) return;
-
         const img = item.img || categoryImages[item.category] || fallbackImg;
-        const safeName = encodeURIComponent(item.name);
-        const safeCat = encodeURIComponent(item.category || "");
-        const safeImg = encodeURIComponent(img);
-
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <img src="${img}" alt="${item.name}" onerror="this.src='${fallbackImg}'">
           <div class="card-body">
-            <div>
-              <span class="badge">${item.category || ""}</span>
-              <h3>${item.name}</h3>
-            </div>
-            ${window.isAdmin ? `
-              <div class="card-footer">
-                <button type="button" class="btn btn-dark" onclick="startEditCatering('${item.id}', '${safeName}', '${safeCat}', '${safeImg}', ${item.inDb})">✏️ Edit</button>
-                <button type="button" class="btn btn-danger" onclick="removeCatering('${item.id}', ${item.inDb})">🗑️ Delete</button>
-              </div>
-            ` : ""}
-          </div>
-        `;
-        if (catGrid) catGrid.appendChild(card);
-
+            <div><span class="badge">${item.category || ""}</span><h3>${item.name}</h3></div>
+            ${window.isAdmin ? `<div class="card-footer">
+              <button type="button" class="btn btn-dark" onclick="startEditCatering('${item.id}', '${encodeURIComponent(item.name)}', '${encodeURIComponent(item.category || "")}', '${encodeURIComponent(img)}', ${item.inDb})">✏️ Edit</button>
+              <button type="button" class="btn btn-danger" onclick="removeCatering('${item.id}', ${item.inDb})">🗑️ Delete</button>
+            </div>` : ""}
+          </div>`;
+        catGrid?.appendChild(card);
         if (window.currentTab === "catering" && catGrid) {
-          const itemCount = index + 1;
-          numberedAds
-            .filter(ad => ad.afterNum === itemCount)
-            .forEach(ad => catGrid.appendChild(createNormalAdCard(ad)));
+          numberedAds.filter(ad => ad.afterNum === index + 1).forEach(ad => catGrid.appendChild(createNormalAdCard(ad)));
         }
       });
 
@@ -1210,11 +744,7 @@
         card.innerHTML = `
           <img src="${imgUrl}" alt="${item.title}">
           <div class="card-body">
-            <div>
-              <span class="badge">${item.type === "loans" ? "Loan Service" : "Online Service"}</span>
-              <h3>${item.title}</h3>
-              <p>${item.desc || ""}</p>
-            </div>
+            <div><span class="badge">${item.type === "loans" ? "Loan Service" : "Online Service"}</span><h3>${item.title}</h3><p>${item.desc || ""}</p></div>
             <div class="card-footer">
               <button type="button" class="btn btn-whatsapp" onclick="orderWhatsApp('వివరాలు కావాలి: ${item.title}')">💬 WhatsApp</button>
               ${window.isAdmin ? `
@@ -1222,15 +752,11 @@
                 <button type="button" class="btn btn-danger" onclick="removeService('${item.id}', ${item.inDb})">🗑️ Delete</button>
               ` : ""}
             </div>
-          </div>
-        `;
+          </div>`;
         const targetGrid = item.type === "loans" ? loansGrid : onlineGrid;
-        if (targetGrid) targetGrid.appendChild(card);
-
+        targetGrid?.appendChild(card);
         if (window.currentTab === item.type && targetGrid) {
-          numberedAds
-            .filter(ad => ad.afterNum === idx + 1)
-            .forEach(ad => targetGrid.appendChild(createNormalAdCard(ad)));
+          numberedAds.filter(ad => ad.afterNum === idx + 1).forEach(ad => targetGrid.appendChild(createNormalAdCard(ad)));
         }
       });
     };
@@ -1240,7 +766,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, updatePassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getDatabase, ref, onValue, push, update, remove, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -1254,211 +780,159 @@
       measurementId: "G-N3DBPCCR4H"
     };
 
-    try {
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getDatabase(app);
-      window.__firebaseReady = true;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
 
-      window.__firebaseAuthSignIn = async (email, password) => {
-        try {
-          await signInWithEmailAndPassword(auth, email, password);
-          return true;
-        } catch (_) {
-          return false;
-        }
-      };
+    onAuthStateChanged(auth, (user) => {
+      window.updateAdminUI(!!user);
+    });
 
-      runTransaction(ref(db, "stats/visits"), (current) => (current || 0) + 1).catch(() => {});
+    window.__firebaseAuthSignIn = async (email, password) => {
+      try { await signInWithEmailAndPassword(auth, email, password); return true; }
+      catch (_) { return false; }
+    };
 
-      onValue(ref(db, "settings/maintenanceMode"), (snap) => {
-        window.isCateringMaintenance = !!snap.val();
-        window.applyMaintenanceVisibility();
+    window.__firebaseAuthSignOut = async () => { await signOut(auth); };
+
+    window.__firebaseUpdatePassword = async (newPass) => {
+      if (!auth.currentUser) return { ok: false, error: "ముందుగా లాగిన్ అవ్వండి." };
+      try {
+        await updatePassword(auth.currentUser, newPass);
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: err.code === "auth/requires-recent-login" ? "దయచేసి Logout చేసి మళ్లీ Login అయ్యాక వెంటనే పాస్‌వర్డ్ మార్చండి." : err.message };
+      }
+    };
+
+    runTransaction(ref(db, "stats/visits"), (current) => (current || 0) + 1).catch(() => {});
+
+    onValue(ref(db, "settings/maintenanceMode"), (snap) => {
+      window.isCateringMaintenance = !!snap.val();
+      window.applyMaintenanceVisibility();
+    });
+
+    window.toggleCateringMaintenance = async () => {
+      if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
+      const nextVal = !window.isCateringMaintenance;
+      await set(ref(db, "settings/maintenanceMode"), nextVal);
+      window.isCateringMaintenance = nextVal;
+      window.applyMaintenanceVisibility();
+    };
+
+    onValue(ref(db, "catering"), (snap) => { window.dbCatering = snap.val() || {}; window.renderAll(); });
+    onValue(ref(db, "services"), (snap) => { window.dbServices = snap.val() || {}; window.renderAll(); });
+    onValue(ref(db, "customAds"), (snap) => { window.dbCustomAds = snap.val() || {}; window.renderAll(); window.renderAdminAdsList(); });
+
+    window.saveCustomAd = async () => {
+      if (!window.isAdmin) return;
+      const adType = document.getElementById("adTypeSelect").value;
+      const page = document.getElementById("adPageSelect").value;
+      const posChoice = document.getElementById("adPositionSelect").value;
+      let position = posChoice;
+      if (posChoice === "number") {
+        const numVal = parseInt(document.getElementById("adCustomNumberInput").value, 10);
+        if (isNaN(numVal) || numVal < 1) return alert("1 కంటే ఎక్కువ నెంబర్ ఎంటర్ చేయండి.");
+        position = String(numVal);
+      }
+      const title = document.getElementById("adTitleInput").value.trim();
+      if (!title) return alert("యాడ్ మేటర్ రాయండి.");
+      await push(ref(db, "customAds"), { adType, page, position, title, photo: window.currentAdPhotoBase64 || "" });
+      document.getElementById("adTitleInput").value = "";
+      document.getElementById("adCustomNumberInput").value = "";
+      document.getElementById("adPositionSelect").value = "top";
+      window.toggleCustomAdNumberInput();
+      window.clearAdPhotoFile();
+      alert("యాడ్ సేవ్ అయింది!");
+    };
+
+    window.renderAdminAdsList = () => {
+      const box = document.getElementById("adminAdsManageList");
+      if (!box) return;
+      box.innerHTML = "";
+      Object.entries(window.dbCustomAds || {}).forEach(([id, ad]) => {
+        const row = document.createElement("div");
+        row.className = "ad-manage-item";
+        row.innerHTML = `<span><strong>[${ad.adType || "ad"}]</strong> (${ad.page || "all"} / ${ad.position || "top"}) — ${ad.title} ${ad.photo ? "📷" : ""}</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomAd('${id}')">🗑️ Delete</button>`;
+        box.appendChild(row);
       });
+    };
 
-      window.toggleCateringMaintenance = async () => {
-        if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
-        const nextVal = !window.isCateringMaintenance;
-        try {
-          await set(ref(db, "settings/maintenanceMode"), nextVal);
-          window.isCateringMaintenance = nextVal;
-          window.applyMaintenanceVisibility();
-          alert(nextVal ? "Maintenance Mode ON అయింది." : "Maintenance Mode OFF అయింది.");
-        } catch (err) {
-          alert("మార్పు సేవ్ కాలేదు: " + err.message);
-        }
-      };
+    window.deleteCustomAd = async (id) => {
+      if (window.isAdmin && confirm("ఈ యాడ్ డిలీట్ చేయాలా?")) await remove(ref(db, "customAds/" + id));
+    };
 
-      onValue(ref(db, "catering"), (snap) => {
-        window.dbCatering = snap.val() || {};
-        window.renderAll();
-      });
+    window.loadDefaultToFirebase = async () => {
+      if (!window.isAdmin) return;
+      const catObj = {};
+      defaultItems.forEach((item, idx) => { catObj["item_" + (idx + 1)] = { name: item.name, category: item.category, img: categoryImages[item.category] || categoryImages["Curries (కూరలు)"] }; });
+      await update(ref(db, "catering"), catObj);
+      const srvObj = {};
+      defaultServices.forEach((srv, idx) => { srvObj["srv_" + (idx + 1)] = srv; });
+      await update(ref(db, "services"), srvObj);
+      alert("ఐటమ్స్ సేవ్ అయ్యాయి!");
+    };
 
-      onValue(ref(db, "services"), (snap) => {
-        window.dbServices = snap.val() || {};
-        window.renderAll();
-      });
+    window.saveItemToFirebase = async () => {
+      if (!window.isAdmin) return;
+      const id = document.getElementById("editItemId").value;
+      const section = document.getElementById("itemSection").value;
+      const category = document.getElementById("itemCategory").value;
+      const name = document.getElementById("itemName").value.trim();
+      const img = document.getElementById("itemImg").value.trim();
+      if (!name) return alert("పేరు / మేటర్ రాయండి.");
+      if (section === "catering") {
+        const payload = { name, category, img: img || categoryImages[category] || categoryImages["Curries (కూరలు)"] };
+        if (id) await set(ref(db, "catering/" + id), payload);
+        else await push(ref(db, "catering"), payload);
+      } else {
+        const payload = { type: section, title: name, desc: "", img: img || "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" };
+        if (id) await set(ref(db, "services/" + id), payload);
+        else await push(ref(db, "services"), payload);
+      }
+      window.clearAdminForm();
+      alert("సేవ్ అయింది!");
+    };
 
-      onValue(ref(db, "customAds"), (snap) => {
-        window.dbCustomAds = snap.val() || {};
-        window.renderAll();
-        window.renderAdminAdsList();
-      });
+    window.startEditCatering = (id, encName, encCat, encImg, inDb) => {
+      document.getElementById("editItemId").value = inDb ? id : "";
+      document.getElementById("itemSection").value = "catering";
+      document.getElementById("itemCategory").value = decodeURIComponent(encCat);
+      document.getElementById("itemName").value = decodeURIComponent(encName);
+      document.getElementById("itemImg").value = decodeURIComponent(encImg);
+      document.getElementById("formTitle").innerText = "✏️ Edit Item";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-      window.saveCustomAd = async () => {
-        if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
-        const adType = document.getElementById("adTypeSelect").value;
-        const page = document.getElementById("adPageSelect").value;
-        const posChoice = document.getElementById("adPositionSelect").value;
-        let position = posChoice;
-        if (posChoice === "number") {
-          const numVal = parseInt(document.getElementById("adCustomNumberInput").value, 10);
-          if (isNaN(numVal) || numVal < 1) {
-            return alert("దయచేసి 1 కంటే ఎక్కువ నెంబర్ ఎంటర్ చేయండి.");
-          }
-          position = String(numVal);
-        }
-        const title = document.getElementById("adTitleInput").value.trim();
-        if (!title) return alert("యాడ్ మేటర్ / హెడ్డింగ్ రాయండి.");
+    window.removeCatering = async (id, inDb) => {
+      if (!window.isAdmin) return;
+      if (!inDb) return alert("ముందుగా 'Load Default Items' నొక్కండి.");
+      if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) await remove(ref(db, "catering/" + id));
+    };
 
-        try {
-          await push(ref(db, "customAds"), {
-            adType,
-            page,
-            position,
-            title,
-            photo: window.currentAdPhotoBase64 || ""
-          });
-          document.getElementById("adTitleInput").value = "";
-          document.getElementById("adCustomNumberInput").value = "";
-          document.getElementById("adPositionSelect").value = "top";
-          window.toggleCustomAdNumberInput();
-          window.clearAdPhotoFile();
-          alert("యాడ్ సేవ్ అయింది!");
-        } catch (err) {
-          alert("యాడ్ సేవ్ కాలేదు: " + err.message);
-        }
-      };
+    window.startEditService = (id, encText, type, encImg, inDb) => {
+      document.getElementById("editItemId").value = inDb ? id : "";
+      document.getElementById("itemSection").value = type || "loans";
+      document.getElementById("itemCategory").value = "Service";
+      document.getElementById("itemName").value = decodeURIComponent(encText);
+      document.getElementById("itemImg").value = decodeURIComponent(encImg);
+      document.getElementById("formTitle").innerText = "✏️ Edit Service";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-      window.renderAdminAdsList = () => {
-        const box = document.getElementById("adminAdsManageList");
-        if (!box) return;
-        box.innerHTML = "";
-        Object.entries(window.dbCustomAds || {}).forEach(([id, ad]) => {
-          const row = document.createElement("div");
-          row.className = "ad-manage-item";
-          row.innerHTML = `
-            <span><strong>[${ad.adType || "ad"}]</strong> (${ad.page || "all"} / ${ad.position || "top"}) — ${ad.title} ${ad.photo ? "📷" : ""}</span>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomAd('${id}')">🗑️ Delete</button>
-          `;
-          box.appendChild(row);
-        });
-      };
+    window.removeService = async (id, inDb) => {
+      if (!window.isAdmin) return;
+      if (!inDb) return alert("ముందుగా 'Load Default Items' నొక్కండి.");
+      if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) await remove(ref(db, "services/" + id));
+    };
 
-      window.deleteCustomAd = async (id) => {
-        if (!window.isAdmin) return;
-        if (confirm("ఈ యాడ్ డిలీట్ చేయాలా?")) {
-          await remove(ref(db, "customAds/" + id));
-        }
-      };
-
-      window.loadDefaultToFirebase = async () => {
-        if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
-        try {
-          const catObj = {};
-          defaultItems.forEach((item, idx) => {
-            catObj["item_" + (idx + 1)] = {
-              name: item.name,
-              category: item.category,
-              img: categoryImages[item.category] || categoryImages["Curries (కూరలు)"]
-            };
-          });
-          await update(ref(db, "catering"), catObj);
-
-          const srvObj = {};
-          defaultServices.forEach((srv, idx) => {
-            srvObj["srv_" + (idx + 1)] = srv;
-          });
-          await update(ref(db, "services"), srvObj);
-
-          alert("ఐటమ్స్ సేవ్ అయ్యాయి!");
-        } catch (err) {
-          alert("సేవ్ అవ్వలేదు: " + err.message);
-        }
-      };
-
-      window.saveItemToFirebase = async () => {
-        if (!window.isAdmin) return alert("ముందుగా Admin Login అవ్వండి.");
-        const id = document.getElementById("editItemId").value;
-        const section = document.getElementById("itemSection").value;
-        const category = document.getElementById("itemCategory").value;
-        const name = document.getElementById("itemName").value.trim();
-        const img = document.getElementById("itemImg").value.trim();
-        if (!name) return alert("పేరు / మేటర్ రాయండి.");
-
-        try {
-          if (section === "catering") {
-            const payload = { name, category, img: img || categoryImages[category] || categoryImages["Curries (కూరలు)"] };
-            if (id) await set(ref(db, "catering/" + id), payload);
-            else await push(ref(db, "catering"), payload);
-          } else {
-            const payload = { type: section, title: name, desc: "", img: img || "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" };
-            if (id) await set(ref(db, "services/" + id), payload);
-            else await push(ref(db, "services"), payload);
-          }
-          window.clearAdminForm();
-          alert("సేవ్ అయింది!");
-        } catch (err) {
-          alert("సేవ్ కాలేదు: " + err.message);
-        }
-      };
-
-      window.startEditCatering = (id, encName, encCat, encImg, inDb) => {
-        document.getElementById("editItemId").value = inDb ? id : "";
-        document.getElementById("itemSection").value = "catering";
-        document.getElementById("itemCategory").value = decodeURIComponent(encCat);
-        document.getElementById("itemName").value = decodeURIComponent(encName);
-        document.getElementById("itemImg").value = decodeURIComponent(encImg);
-        document.getElementById("formTitle").innerText = "✏️ Edit Item";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      window.removeCatering = async (id, inDb) => {
-        if (!window.isAdmin) return;
-        if (!inDb) return alert("ముందుగా 'Load Default Items' నొక్కండి.");
-        if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
-          await remove(ref(db, "catering/" + id));
-        }
-      };
-
-      window.startEditService = (id, encText, type, encImg, inDb) => {
-        document.getElementById("editItemId").value = inDb ? id : "";
-        document.getElementById("itemSection").value = type || "loans";
-        document.getElementById("itemCategory").value = "Service";
-        document.getElementById("itemName").value = decodeURIComponent(encText);
-        document.getElementById("itemImg").value = decodeURIComponent(encImg);
-        document.getElementById("formTitle").innerText = "✏️ Edit Service";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      window.removeService = async (id, inDb) => {
-        if (!window.isAdmin) return;
-        if (!inDb) return alert("ముందుగా 'Load Default Items' నొక్కండి.");
-        if (confirm("ఈ ఐటమ్ డిలీట్ చేయాలా?")) {
-          await remove(ref(db, "services/" + id));
-        }
-      };
-
-      window.clearAdminForm = () => {
-        document.getElementById("editItemId").value = "";
-        document.getElementById("itemName").value = "";
-        document.getElementById("itemImg").value = "";
-        document.getElementById("formTitle").innerText = "➕ Add / Edit Item";
-      };
-    } catch (e) {
-      window.__firebaseInitError = e && e.message ? e.message : String(e);
-      window.renderAll();
-    }
+    window.clearAdminForm = () => {
+      document.getElementById("editItemId").value = "";
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemImg").value = "";
+      document.getElementById("formTitle").innerText = "➕ Add / Edit Item";
+    };
   </script>
 </body>
 </html>
